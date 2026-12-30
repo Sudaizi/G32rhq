@@ -55,11 +55,13 @@ internal static partial class Program
         var value=new DesktopOptions
         {
             CacheDirectory=folder,CopyInterval=0,GlobalKeys=false,Volume=26,UseAlias=true,
-            WatchImages=false,ImageDirectory=folder,ShowOverlay=false,OverlayX=31,OverlayY=47
+            WatchImages=false,ImageDirectory=folder,ShowOverlay=false,OverlayX=31,OverlayY=47,
+            CloseBehavior=CloseBehavior.Minimize
         };
         value.Save(folder);
         Check(DesktopOptions.Load(folder,out var warning)==value && warning==null,"desktop options round trip");
         Check(DesktopOptions.Load(folder,out _ ) is {OverlayX:31,OverlayY:47},"overlay position settings round trip");
+        Check(DesktopOptions.Load(folder,out _ ) is {CloseBehavior:CloseBehavior.Minimize},"close behavior settings round trip");
         (value with { Volume=999, CopyInterval=-5 }).Save(folder);
         Check(DesktopOptions.Load(folder,out _) is { Volume:100,CopyInterval:0 },"limit settings");
         File.WriteAllText(Path.Combine(folder,"desktop.json"),"{");

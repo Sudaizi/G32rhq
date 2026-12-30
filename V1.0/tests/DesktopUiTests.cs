@@ -85,6 +85,10 @@ internal static partial class Program
             settings.Volume.Value=28;
             settings.VoiceMode.SelectedIndex=1;
             Check(w.Options.Volume==28 && w.Options.UseAlias && settings.Level.Text=="28%","settings volume and speech mode");
+            settings.CloseAction.SelectedIndex=1;
+            Check(w.Options.CloseBehavior==CloseBehavior.Minimize,"close behavior setting");
+            settings.CloseAction.SelectedIndex=2;
+            Check(w.Options.CloseBehavior==CloseBehavior.Tray,"tray behavior setting");
             int cues=0;
             AudioCue? last=null;
             w.AudioRequested+=cue=>{cues++; last=cue;};
@@ -122,6 +126,12 @@ internal static partial class Program
             w.Keys.Update(false,false,false);
             w.ChangeOptions(w.Options with {GlobalKeys=true});
             w.Vision.Presets.SelectedIndex=Array.FindIndex(Lib.Layouts,p=>p.Id=="1920*1080 16:9")+1;
+            w.ChangeOptions(w.Options with {CloseBehavior=CloseBehavior.Minimize});
+            w.Close(); Pump();
+            Check(w.IsVisible && w.WindowState==WindowState.Minimized,"close minimizes when selected");
+            w.RestoreWindow(); Pump();
+            Check(w.WindowState==WindowState.Normal && w.IsVisible,"restore after minimize");
+            w.ChangeOptions(w.Options with {CloseBehavior=CloseBehavior.Tray});
             w.Close(); Pump();
             Check(!w.IsVisible && w.Watching,"close hides without stopping services");
             w.Keys.Update(true,false,false);

@@ -8,6 +8,13 @@ using System.Windows.Input;
 
 namespace FusionDesk;
 
+internal enum CloseBehavior
+{
+    Exit,
+    Minimize,
+    Tray
+}
+
 // 目录、按键和提示均属于本机。导入配装时不改变这些选项。
 internal sealed record DesktopOptions
 {
@@ -30,6 +37,8 @@ internal sealed record DesktopOptions
     public int Volume { get; init; } = 45;
     public bool HideSelf { get; init; } = true;
     public bool AutoInject { get; init; } = true;
+    [JsonConverter(typeof(JsonStringEnumConverter<CloseBehavior>))]
+    public CloseBehavior CloseBehavior { get; init; } = CloseBehavior.Tray;
 
     internal static string NvidiaDirectory()
     {
@@ -68,6 +77,7 @@ internal sealed record DesktopOptions
                 if (path == null || (path.Length != 0 && !Path.IsPathFullyQualified(path))) throw new InvalidDataException();
             return options with { CopyInterval = Math.Clamp(options.CopyInterval,0,3600), Volume = Math.Clamp(options.Volume,0,100),
                 OverlayX = Math.Clamp(options.OverlayX,-10000,10000), OverlayY = Math.Clamp(options.OverlayY,-10000,10000),
+                CloseBehavior = Enum.IsDefined(options.CloseBehavior) ? options.CloseBehavior : CloseBehavior.Tray,
                 PowerKey = WeaponShortcuts.Allowed(options.PowerKey) ? options.PowerKey : Key.F7 };
         }
         catch (Exception e) when (GameSettingsLocator.FileError(e))

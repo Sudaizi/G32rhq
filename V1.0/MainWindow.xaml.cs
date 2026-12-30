@@ -268,10 +268,21 @@ public partial class MainWindow : Window
         if (shuttingDown && !deviceClosed) { e.Cancel=true; return; }
         if (CloseToTray && !exitRequested)
         {
-            e.Cancel = true;
-            SaveNow();
-            HideToTray();
-            return;
+            if (options.CloseBehavior==CloseBehavior.Exit) { SaveNow(); }
+            else if (options.CloseBehavior==CloseBehavior.Minimize)
+            {
+                e.Cancel=true;
+                SaveNow();
+                WindowState=WindowState.Minimized;
+                return;
+            }
+            else
+            {
+                e.Cancel = true;
+                SaveNow();
+                HideToTray();
+                return;
+            }
         }
         if (!SaveNow() && MessageBox.Show(this, "设置尚未保存，仍要退出吗？", "保存失败",
             MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)

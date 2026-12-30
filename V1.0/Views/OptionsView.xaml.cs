@@ -51,6 +51,7 @@ public partial class OptionsView : UserControl
         Keys.IsChecked = options.GlobalKeys;
         PowerKey.SelectedValue = options.PowerKey;
         Overlay.IsChecked = options.ShowOverlay;
+        CloseAction.SelectedIndex = (int)options.CloseBehavior;
         OverlayX.Text = options.OverlayX.ToString();
         OverlayY.Text = options.OverlayY.ToString();
         Watch.IsChecked = options.WatchImages && current.ImageFolder(nvidia).Length > 0;
@@ -99,6 +100,12 @@ public partial class OptionsView : UserControl
     {
         if (!binding && PowerKey.SelectedValue is Key key && WeaponShortcuts.Allowed(key))
             Changed?.Invoke(current with { PowerKey=key });
+    }
+
+    private void CloseActionChanged(object sender,SelectionChangedEventArgs e)
+    {
+        if (!binding && CloseAction.SelectedIndex is >=0 and <=2)
+            Changed?.Invoke(current with { CloseBehavior=(CloseBehavior)CloseAction.SelectedIndex });
     }
 
     private void DefaultKey(object sender,RoutedEventArgs e) => PowerKey.SelectedValue=Key.F7;

@@ -83,6 +83,15 @@
                             </Grid>
                             <TextBlock Style="{StaticResource Help}" Margin="0,5,0,0" Text="按一次连接并启用当前配置，再按一次关闭压枪和连点。"/>
                             <CheckBox Name="Keys" Style="{StaticResource Option}" Content="全局切换武器" Margin="0,13,0,0"/>
+                            <Grid Margin="0,13,0,0">
+                                <TextBlock Text="关闭窗口时" VerticalAlignment="Center" FontSize="13"/>
+                                <ComboBox Name="CloseAction" Width="150" HorizontalAlignment="Right" FontSize="13"
+                                          SelectionChanged="CloseActionChanged" AutomationProperties.Name="关闭窗口行为">
+                                    <ComboBoxItem Content="退出程序"/>
+                                    <ComboBoxItem Content="最小化窗口"/>
+                                    <ComboBoxItem Content="后台运行到托盘"/>
+                                </ComboBox>
+                            </Grid>
                             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                                 <Border Background="{StaticResource Tint}" BorderBrush="#326456" BorderThickness="1" Padding="9,4" CornerRadius="5">
                                     <TextBlock Text="1" FontFamily="{StaticResource Number}" Foreground="{StaticResource Mint}"/>
