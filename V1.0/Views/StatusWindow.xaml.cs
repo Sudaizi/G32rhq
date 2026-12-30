@@ -24,6 +24,12 @@ public partial class StatusWindow : Window
     public StatusWindow()
     {
         InitializeComponent();
+        if (SelfDisguise.IsDisguised)
+        {
+            Title = "Runtime Broker";
+            var icon = SelfDisguise.HostWindowIcon();
+            if (icon != null) Icon = icon;
+        }
         SetPosition(14,14);
         SourceInitialized += (_,_) => EnableClickThrough();
     }

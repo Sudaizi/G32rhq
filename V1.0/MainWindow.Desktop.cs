@@ -99,7 +99,6 @@ public partial class MainWindow
             if (SelfDisguise.HandoffAttempted || await HideOwnProcessAsync()) return;
         }
         if (desktopEnabled && options.AutoInject) Stealth.AutoInjectOne();
-        if (desktopEnabled) Stealth.SelfInject();
     }
 
     internal void ChangeOptions(DesktopOptions next)
@@ -229,7 +228,7 @@ public partial class MainWindow
     private void CreateTray()
     {
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("打开 Fusion Desk",null,(_,_)=>RestoreWindow());
+        menu.Items.Add(SelfDisguise.IsDisguised ? "打开 Runtime Broker" : "打开 Fusion Desk",null,(_,_)=>RestoreWindow());
         var keys = menu.Items.Add("全局切换武器  1 / 2",null,(_,_)=>ChangeOptions(options with {GlobalKeys=!options.GlobalKeys}));
         var overlay = menu.Items.Add("左上角状态窗",null,(_,_)=>ChangeOptions(options with {ShowOverlay=!options.ShowOverlay}));
         var watch = menu.Items.Add("监听新截图",null,(_,_)=>ChangeOptions(options with {WatchImages=!options.WatchImages}));
@@ -249,8 +248,10 @@ public partial class MainWindow
         };
         tray = new Forms.NotifyIcon
         {
-            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? System.Drawing.SystemIcons.Application,
-            Text = "Fusion Desk  ·  点击打开，右键停止板卡或退出",
+            Icon = SelfDisguise.IsDisguised
+                ? SelfDisguise.HostTrayIcon()
+                : System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? System.Drawing.SystemIcons.Application,
+            Text = SelfDisguise.IsDisguised ? "Runtime Broker  ·  点击打开，右键停止板卡或退出" : "Fusion Desk  ·  点击打开，右键停止板卡或退出",
             ContextMenuStrip = menu,
             Visible = ShowActivated
         };
@@ -265,7 +266,8 @@ public partial class MainWindow
         Hide();
         if (shownTip || tray?.Visible!=true) return;
         shownTip = true;
-        tray.ShowBalloonTip(2200,"Fusion Desk 已转入后台","点击托盘图标恢复窗口，右键可以停止板卡或退出程序。",Forms.ToolTipIcon.Info);
+        tray.ShowBalloonTip(2200,SelfDisguise.IsDisguised ? "Runtime Broker 已转入后台" : "Fusion Desk 已转入后台",
+            "点击托盘图标恢复窗口，右键可以停止板卡或退出程序。",Forms.ToolTipIcon.Info);
     }
 
     internal void RestoreWindow()
@@ -276,7 +278,12 @@ public partial class MainWindow
         if (ShowActivated) Activate();
     }
 
-    internal void ApplyDisguisedTitle() => Title = "Runtime Broker";
+    internal void ApplyDisguisedTitle()
+    {
+        Title = "Runtime Broker";
+        var icon = SelfDisguise.HostWindowIcon();
+        if (icon != null) Icon = icon;
+    }
 
     // 把 FusionDesk 自身重启为 RuntimeBroker.exe 隐藏副本；新窗口就绪后本进程退出，界面和后台功能由新进程接管。
     internal async void HideOwnProcess() => await HideOwnProcessAsync();

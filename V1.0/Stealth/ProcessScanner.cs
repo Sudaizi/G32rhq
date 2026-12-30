@@ -57,6 +57,7 @@ internal static class ProcessScanner
     {
         if (pid <= 4) { reason = "内核进程"; return true; }
         if (pid == selfPid) { reason = "当前程序"; return true; }
+        if (IsUnder(path, StealthInjector.WorkerDirectory)) { reason = "隐藏副本"; return true; }
         if (sessionId == 0) { reason = "服务会话"; return true; }
         if (SystemNames.Contains(name)) { reason = "系统组件"; return true; }
         if (string.IsNullOrEmpty(path)) { reason = "路径不可读"; return true; }

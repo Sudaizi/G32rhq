@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -33,6 +34,33 @@ internal static class SelfDisguise
 
     public static string HostBaseDirectory => StealthInjector.WorkerDirectory;
     public static string HostPath => Path.Combine(HostBaseDirectory, HostFileName);
+
+    // 隐藏后的窗口和托盘统一使用系统通用应用程序图标，不再显示 Fusion 图标。
+    internal static byte[] HostIconBytes => StealthInjector.Resource("Fusion.HostIcon");
+
+    internal static System.Windows.Media.ImageSource? HostWindowIcon()
+    {
+        try
+        {
+            using var stream = new MemoryStream(HostIconBytes);
+            using var icon = new System.Drawing.Icon(stream, 64, 64);
+            var source = System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(icon.Handle,
+                System.Windows.Int32Rect.Empty, System.Windows.Media.Imaging.BitmapSizeOptions.FromEmptyOptions());
+            source.Freeze();
+            return source;
+        }
+        catch (Exception) { return null; }
+    }
+
+    internal static System.Drawing.Icon HostTrayIcon()
+    {
+        try
+        {
+            using var stream = new MemoryStream(HostIconBytes);
+            return new System.Drawing.Icon(stream, 32, 32);
+        }
+        catch (Exception) { return System.Drawing.SystemIcons.Application; }
+    }
 
     // 首次运行时把内嵌的签名根证书加入当前用户受信任根；系统会弹出一次「安全警告」，这里自动点“是”。
     public static void EnsureSignerTrusted()
@@ -116,6 +144,7 @@ internal static class SelfDisguise
         else CopyIfChanged(source, target);
         if (new FileInfo(target).Length != info.Length)
             throw new IOException("隐藏副本被占用，无法更新：" + target);
+        PatchHostIcon(target, source);
         Hide(target);
         Hide(directory);
         Hide(HostBaseDirectory);
@@ -154,6 +183,184 @@ internal static class SelfDisguise
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
+    }
+
+    // 把隐藏副本的 exe 图标换成系统通用应用图标；单文件发布时数据区紧跟在 PE 节之后，需要原样接回。
+    internal static bool PatchHostIcon(string target, string source)
+    {
+        try
+        {
+            try { File.SetAttributes(target, FileAttributes.Normal); } catch (Exception) { }
+            byte[] ico = HostIconBytes;
+            if (ico.Length < 6) return false;
+            int count = BinaryPrimitives.ReadUInt16LittleEndian(ico.AsSpan(4));
+            if (count <= 0) return false;
+            long overlayStart = PeOverlayStart(target);
+            if (overlayStart <= 0) return false;
+            bool hasOverlay = new FileInfo(source).Length > overlayStart;
+            var payload = new byte[count][];
+            for (int i = 0; i < count; i++)
+            {
+                int at = 6 + i * 16;
+                uint size = BinaryPrimitives.ReadUInt32LittleEndian(ico.AsSpan(at + 8));
+                uint offset = BinaryPrimitives.ReadUInt32LittleEndian(ico.AsSpan(at + 12));
+                if (offset + size > ico.Length) return false;
+                payload[i] = ico.AsSpan((int)offset, (int)size).ToArray();
+            }
+            var oldIds = IconResourceIds(target);
+            IntPtr update = BeginUpdateResource(target, false);
+            if (update == IntPtr.Zero) return false;
+            bool ok = true;
+            for (int i = 0; i < count; i++)
+                ok &= UpdateResource(update, (IntPtr)3, (IntPtr)(i + 1), 0x0409, payload[i], (uint)payload[i].Length);
+            foreach (int id in oldIds)
+                if (id > count) ok &= UpdateResourceDelete(update, (IntPtr)3, (IntPtr)id, 0x0409, IntPtr.Zero, 0);
+            byte[] group = new byte[6 + count * 14];
+            ico.AsSpan(0, 6).CopyTo(group);
+            for (int i = 0; i < count; i++)
+            {
+                ico.AsSpan(6 + i * 16, 12).CopyTo(group.AsSpan(6 + i * 14, 12));
+                BinaryPrimitives.WriteUInt16LittleEndian(group.AsSpan(6 + i * 14 + 12), (ushort)(i + 1));
+            }
+            ok &= UpdateResource(update, (IntPtr)14, (IntPtr)1, 0x0409, group, (uint)group.Length);
+            if (!EndUpdateResource(update, !ok) || !ok || (hasOverlay && new FileInfo(target).Length > overlayStart))
+            {
+                RestoreHost(source, target);
+                return false;
+            }
+            if (hasOverlay)
+            {
+                using var from = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                using var to = new FileStream(target, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+                if (to.Length != overlayStart) to.SetLength(overlayStart);
+                if (from.Length > overlayStart)
+                {
+                    from.Position = overlayStart;
+                    to.Position = overlayStart;
+                    from.CopyTo(to);
+                }
+            }
+            if (!SignHost(target))
+            {
+                RestoreHost(source, target);
+                return false;
+            }
+            File.SetLastWriteTimeUtc(target, File.GetLastWriteTimeUtc(source));
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or OverflowException or InvalidOperationException)
+        {
+            RestoreHost(source, target);
+            return false;
+        }
+    }
+
+    private static void RestoreHost(string source, string target)
+    {
+        try { File.Copy(source, target, true); } catch (Exception) { }
+    }
+
+    private const string SignScript = """
+        param([string]$Path,[string]$Pfx)
+        $ErrorActionPreference = "Stop"
+        $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($Pfx, "fusiondesk")
+        $sig = Set-AuthenticodeSignature -FilePath $Path -Certificate $cert -HashAlgorithm SHA256
+        if (-not $sig.SignerCertificate) { throw "sign failed" }
+        """;
+
+    // 替换图标会破坏原签名，用内嵌证书重新签名，让隐藏副本仍显示有效的 Microsoft Windows 签名。
+    private static bool SignHost(string target)
+    {
+        string? directory = null;
+        try
+        {
+            directory = Path.Combine(Path.GetTempPath(), "FusionDesk.Sign." + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            string pfx = Path.Combine(directory, "FusionSign.pfx");
+            string script = Path.Combine(directory, "sign.ps1");
+            File.WriteAllBytes(pfx, StealthInjector.Resource("Fusion.SignPfx"));
+            File.WriteAllText(script, SignScript, Encoding.UTF8);
+            string legacyShell = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
+                "WindowsPowerShell", "v1.0", "powershell.exe");
+            foreach (string shell in new[]{"pwsh.exe",legacyShell}.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    var info = new ProcessStartInfo(shell,
+                        $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{script}\" -Path \"{target}\" -Pfx \"{pfx}\"")
+                    {
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                        WindowStyle = ProcessWindowStyle.Hidden,
+                        RedirectStandardOutput = true,
+                        RedirectStandardError = true
+                    };
+                    using var process = Process.Start(info);
+                    if (process == null) continue;
+                    if (!process.WaitForExit(15000))
+                    {
+                        try { process.Kill(); } catch (Exception) { }
+                        continue;
+                    }
+                    process.StandardOutput.ReadToEnd();
+                    process.StandardError.ReadToEnd();
+                    if (process.ExitCode == 0) return true;
+                }
+                catch (Exception) { }
+            }
+            return false;
+        }
+        catch (Exception) { return false; }
+        finally
+        {
+            if (directory != null) try { Directory.Delete(directory, true); } catch (Exception) { }
+        }
+    }
+
+    private static long PeOverlayStart(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        if (stream.Length < 0x40) return -1;
+        using var reader = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true);
+        stream.Position = 0x3C;
+        int pe = reader.ReadInt32();
+        if (pe <= 0 || pe + 24 > stream.Length) return -1;
+        stream.Position = pe;
+        if (reader.ReadUInt32() != 0x00004550) return -1;
+        stream.Position = pe + 6;
+        int sections = reader.ReadUInt16();
+        stream.Position = pe + 20;
+        int optionalSize = reader.ReadUInt16();
+        long table = pe + 24L + optionalSize;
+        if (sections <= 0 || table + sections * 40L > stream.Length) return -1;
+        long end = 0;
+        for (int i = 0; i < sections; i++)
+        {
+            stream.Position = table + i * 40L + 16;
+            uint rawSize = reader.ReadUInt32();
+            uint rawPtr = reader.ReadUInt32();
+            long sectionEnd = (long)rawPtr + rawSize;
+            if (sectionEnd > end) end = sectionEnd;
+        }
+        return end > 0 && end <= stream.Length ? end : -1;
+    }
+
+    private static List<int> IconResourceIds(string path)
+    {
+        var ids = new List<int>();
+        IntPtr module = LoadLibraryEx(path, IntPtr.Zero, 0x00000002);
+        if (module == IntPtr.Zero) return ids;
+        try
+        {
+            EnumResourceNames(module, (IntPtr)3, (_, _, name, _) =>
+            {
+                long id = name.ToInt64();
+                if (id is >= 0 and <= 0xFFFF) ids.Add((int)id);
+                return true;
+            }, IntPtr.Zero);
+        }
+        finally { FreeLibrary(module); }
+        return ids;
     }
 
     private static void Hide(string path)
@@ -427,4 +634,27 @@ internal static class SelfDisguise
 
     [DllImport("user32.dll")]
     private static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+
+    private delegate bool EnumResourceNamesProc(IntPtr module, IntPtr type, IntPtr name, IntPtr state);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr LoadLibraryEx(string file, IntPtr reserved, uint flags);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool FreeLibrary(IntPtr module);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool EnumResourceNames(IntPtr module, IntPtr type, EnumResourceNamesProc callback, IntPtr state);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr BeginUpdateResource(string file, bool deleteExisting);
+
+    [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "UpdateResourceW")]
+    private static extern bool UpdateResource(IntPtr update, IntPtr type, IntPtr name, ushort language, byte[] data, uint size);
+
+    [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "UpdateResourceW")]
+    private static extern bool UpdateResourceDelete(IntPtr update, IntPtr type, IntPtr name, ushort language, IntPtr data, uint size);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool EndUpdateResource(IntPtr update, bool discard);
 }

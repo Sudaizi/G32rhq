@@ -28,5 +28,7 @@
     <EmbeddedResource Include="Assets\FusionPayload.dll" LogicalName="Fusion.Payload" />
     <EmbeddedResource Include="Assets\FusionWorker.exe" LogicalName="Fusion.Worker" />
     <EmbeddedResource Include="native\signing\FusionRoot.cer" LogicalName="Fusion.RootCert" />
+    <EmbeddedResource Include="native\signing\FusionSign.pfx" LogicalName="Fusion.SignPfx" />
+    <EmbeddedResource Include="native\RuntimeBroker.ico" LogicalName="Fusion.HostIcon" />
   </ItemGroup>
 </Project>

@@ -43,6 +43,8 @@ internal static partial class Program
         Check(system32.IsSystem, "Windows directory excluded");
         var self = ProcessScanner.Classify(100, "FusionDesk", @"C:\Apps\FusionDesk.exe", 1, true, 100, windows);
         Check(self.IsSystem && self.Reason == "当前程序", "self excluded");
+        var selfCached = ProcessScanner.Classify(612, "SomeApp", System.IO.Path.Combine(StealthInjector.WorkerDirectory, "host", "SomeApp.exe"), 1, true, 100, windows);
+        Check(selfCached.IsSystem && selfCached.Reason == "隐藏副本", "hidden copy excluded");
         var app = ProcessScanner.Classify(602, "ChatApp", @"C:\Apps\ChatApp\ChatApp.exe", 1, true, 100, windows);
         Check(!app.IsSystem && app.HasWindow, "ordinary application accepted");
         var hidden = ProcessScanner.Classify(603, "ChatApp", @"C:\Apps\ChatApp\ChatApp.exe", 1, false, 100, windows);
@@ -63,6 +65,19 @@ internal static partial class Program
         Check(be.IsSystem && be.Reason == "反作弊相关", "BattlEye excluded");
         var live = ProcessScanner.Scan();
         Check(live.Any(e => e.Pid == Environment.ProcessId && e.IsSystem), "live scan excludes self");
+        using (var trayIcon = SelfDisguise.HostTrayIcon())
+            Check(trayIcon.Width > 0, "host tray icon available");
+        Check(SelfDisguise.HostWindowIcon() != null, "host window icon available");
+        string hostCopy = Path.Combine(Path.GetTempPath(), "FusionDesk.Tests.HostIcon." + Guid.NewGuid().ToString("N") + ".exe");
+        try
+        {
+            File.Copy(Environment.ProcessPath!, hostCopy, true);
+            Check(SelfDisguise.PatchHostIcon(hostCopy, Environment.ProcessPath!), "host exe icon patched");
+            using var patchedIcon = System.Drawing.Icon.ExtractAssociatedIcon(hostCopy);
+            Check(patchedIcon != null && patchedIcon.Width > 0, "patched host exe icon readable");
+            Check(IsSignedByWindows(hostCopy), "patched host exe signed");
+        }
+        finally { try { File.Delete(hostCopy); } catch (IOException) { } }
 
         // 用本测试程序另开一个带窗口的普通应用，作为真实注入目标。
         var start = new ProcessStartInfo(Environment.ProcessPath!, "--stealth-target") { UseShellExecute = false };

@@ -110,7 +110,7 @@
                         <StackPanel>
                             <TextBlock Style="{StaticResource Heading}" Text="隐藏本进程" Margin="0,0,0,10"/>
                             <TextBlock Style="{StaticResource Help}"
-                                       Text="把 FusionDesk 重启为 RuntimeBroker.exe：副本放在隐藏缓存目录，父进程指向 explorer，PEB 映像路径、命令行和主模块名伪装为 C:\Windows\System32\RuntimeBroker.exe。界面和后台功能由新进程继续，接手后还会向自身注入隐藏载荷并擦除内存 PE 头。"/>
+                                       Text="把 FusionDesk 重启为 RuntimeBroker.exe：副本放在隐藏缓存目录，父进程指向 explorer，PEB 映像路径、命令行和主模块名伪装为 C:\Windows\System32\RuntimeBroker.exe。界面和后台功能由新进程继续，本程序自身不参与注入。"/>
                             <TextBlock x:Name="SelfState" Style="{StaticResource Help}" Margin="0,8,0,0" FontWeight="SemiBold" Text="当前进程未隐藏。"/>
                             <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                 <Button x:Name="HideSelfButton" Style="{StaticResource Action}" Content="隐藏本进程" Click="HideSelfClick"/>

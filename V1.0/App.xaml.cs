@@ -56,6 +56,7 @@ public partial class App : Application
         {
             var main = new MainWindow();
             MainWindow = main;
+            if (SelfDisguise.IsDisguised) main.ApplyDisguisedTitle();
             listener = ThreadPool.RegisterWaitForSingleObject(restore,(_,_) =>
             {
                 if (!Dispatcher.HasShutdownStarted) Dispatcher.BeginInvoke(new Action(main.RestoreWindow));

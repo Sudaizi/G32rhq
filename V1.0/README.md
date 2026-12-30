@@ -116,13 +116,13 @@ V1.4.1 修复了连接时偶尔丢失一条连点查询应答就报错的问题�
 
 ![进程伪装](artifacts/stealth.png)
 
-V1.4.6 在 V1.4.5 的注入与隐藏流程上补齐版本资源伪装：主程序和隐藏工作进程的文件说明、产品名、公司名、版权、内部名、原始文件名与文件/产品版本全部改为系统 `RuntimeBroker.exe` 的 Microsoft 版本信息，应用清单标识也改为 `RuntimeBroker`（窗口标题在隐藏后仍为 `Runtime Broker`）；界面显示版本号为 V1.4.6。
+V1.4.6 在 V1.4.5 的注入与隐藏流程上补齐版本资源伪装：主程序和隐藏工作进程的文件说明、产品名、公司名、版权、内部名、原始文件名与文件/产品版本全部改为系统 `RuntimeBroker.exe` 的 Microsoft 版本信息，应用清单标识也改为 `RuntimeBroker`；隐藏后的主窗口、状态窗标题与托盘文案改为 `Runtime Broker`，窗口、托盘和隐藏副本 exe 的图标也换成系统通用应用图标；界面显示版本号为 V1.4.6。
 
 V1.4.5 重写了注入与隐藏流程：修复注入后目标进程立即退出的问题（入口栈对齐错误），启动时自动隐藏本进程、只随机注入一个普通应用，并为主进程和隐藏子进程补上数字签名。
 
-- **注入载荷**：**进程伪装** 页签扫描本机进程，先排除内核进程、服务会话、系统组件、Windows 目录、无可见窗口的进程，以及游戏/启动器（`steamapps`、`Epic Games`、`WeGame`、`Riot Games`、`Battle.net`、`-Win64-Shipping` 等）和反作弊进程（ACE/SGuard、EasyAntiCheat、BattlEye、Vanguard、nProtect 等）。勾选 **显示已排除进程** 可查看被排除的对象及原因。选择后点击 **注入所选**、**注入全部普通应用**，或勾选 **启动时随机注入一个普通软件**（默认开启）：每次启动只随机挑一个普通应用注入。
+- **注入载荷**：**进程伪装** 页签扫描本机进程，先排除内核进程、服务会话、系统组件、Windows 目录、无可见窗口的进程，以及游戏/启动器（`steamapps`、`Epic Games`、`WeGame`、`Riot Games`、`Battle.net`、`-Win64-Shipping` 等）和反作弊进程（ACE/SGuard、EasyAntiCheat、BattlEye、Vanguard、nProtect 等）；本程序自身、隐藏副本和工作进程也一并排除，不会注入自己。勾选 **显示已排除进程** 可查看被排除的对象及原因。选择后点击 **注入所选**、**注入全部普通应用**，或勾选 **启动时随机注入一个普通软件**（默认开启）：每次启动只随机挑一个普通应用注入。
 - 优先使用 **线程劫持**：挂起目标进程已有线程，保存完整寄存器和向量状态，跳转到自写 stub 执行载荷后恢复原线程，不新建远程线程，被检查的隐藏线程数保持为 0。没有可用线程或超时才回退到远程线程并隐藏该线程（`ThreadHideFromDebugger`）。载荷以手动映射方式写入 64 位目标进程，不经过 `LoadLibrary`，不进入 PEB 模块列表；注入完成后将首 4 KB PE 头（MZ/PE 签名和节表）清零并设为只读。默认勾选 **隐藏工作子进程**：载荷以目标进程为父进程拉起 `RuntimeBroker.exe`，无窗口、无控制台，脱离 Job，PEB 映像路径、命令行与 LDR 主模块都显示为 `C:\Windows\System32\RuntimeBroker.exe` / ` -Embedding`，并随目标退出。
-- **隐藏并注入本进程**：点击 **隐藏本进程** 或勾选 **启动时自动隐藏本进程**（默认开启），上位机把自身复制到 `%LOCALAPPDATA%\Microsoft\Windows\Caches\2E7B4A16\RuntimeBroker.exe`（隐藏 + 系统属性），由副本以 `explorer.exe` 为父进程重启；接手后还会向自身注入隐藏载荷（线程劫持、不拉子进程、擦除载荷 PE 头）。新进程的 PEB 映像路径、命令行、LDR 主模块、窗口标题以及进程查看器显示的版本信息（`Runtime Broker` / `Microsoft Corporation` / `Microsoft® Windows® Operating System` / `10.0.26100.9818`）都显示为系统 `RuntimeBroker.exe` 的样子，单实例锁、托盘、快捷键、板卡连接、配装与识别等界面和后台功能照常可用。交接完成后软件继续运行，只是在任务管理器里变成了 `RuntimeBroker`；再次运行 `FusionDesk-1.4.6.exe` 会唤醒已隐藏的主窗口。
+- **隐藏本进程**：点击 **隐藏本进程** 或勾选 **启动时自动隐藏本进程**（默认开启），上位机把自身复制到 `%LOCALAPPDATA%\Microsoft\Windows\Caches\2E7B4A16\RuntimeBroker.exe`（隐藏 + 系统属性），由副本以 `explorer.exe` 为父进程重启。新进程的 PEB 映像路径、命令行、LDR 主模块、窗口标题以及进程查看器显示的版本信息（`Runtime Broker` / `Microsoft Corporation` / `Microsoft® Windows® Operating System` / `10.0.26100.9818`）都显示为系统 `RuntimeBroker.exe` 的样子；主窗口、左上角状态窗的标题和托盘文案改为 `Runtime Broker`，窗口、托盘以及隐藏副本 exe 本身的图标都换成系统通用应用图标，替换图标后会用内嵌证书自动重签，因此副本的 Microsoft Windows 数字签名仍然有效（任务管理器里展开该进程也看不到 Fusion Desk 状态窗和 Fusion 图标），单实例锁、托盘、快捷键、板卡连接、配装与识别等界面和后台功能照常可用。交接完成后软件继续运行，只是在任务管理器里变成了 `RuntimeBroker`；再次运行 `FusionDesk-1.4.6.exe` 会唤醒已隐藏的主窗口。
 - **数字签名**：发布程序和隐藏子进程都使用项目内证书签名（签名者显示为 `Microsoft Windows`）。首次运行时会把内嵌根证书加入当前用户受信任根（系统会弹出一次“安全警告”，程序自动确认），因此注入的子进程、隐藏后的主进程副本在进程管理器中显示为已签名/已验证，不再是“未签名”。证书文件位于 `native/signing/`。
 - **内核残留收敛**：单实例互斥量和唤醒事件改用不含产品名的 GUID 命名对象，枚举命名对象看不到 FusionDesk；隐藏副本直接放在 `...\Caches\2E7B4A16\RuntimeBroker.exe`，不再有 `host\<哈希>` 层级；旧的工作进程目录自动清理。
 - **检测隐藏效果**：按反作弊常见扫描项自检——进程名、PEB 映像路径与命令行、LDR 主模块、真实映像路径（`QueryFullProcessImageName`）、窗口标题、父进程、PEB 模块链、镜像 PE 头、隐藏线程数、私有可执行内存与 RWX 区域，给出「未发现可疑项」或逐项标记可疑。
