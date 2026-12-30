@@ -51,6 +51,8 @@ public partial class OptionsView : UserControl
         Keys.IsChecked = options.GlobalKeys;
         PowerKey.SelectedValue = options.PowerKey;
         Overlay.IsChecked = options.ShowOverlay;
+        OverlayX.Text = options.OverlayX.ToString();
+        OverlayY.Text = options.OverlayY.ToString();
         Watch.IsChecked = options.WatchImages && current.ImageFolder(nvidia).Length > 0;
         Apply.IsChecked = options.ApplyImages;
         Clean.IsChecked = options.RemoveImages;
@@ -124,6 +126,28 @@ public partial class OptionsView : UserControl
         }
         else Message?.Invoke("检查间隔请填写 0 到 3600 的整数。");
         Seconds.Text = current.CopyInterval.ToString();
+    }
+
+    private void OverlayPositionKey(object sender,KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) { ApplyOverlayPosition(); e.Handled = true; }
+    }
+
+    private void CommitOverlayPosition(object sender,KeyboardFocusChangedEventArgs e) => ApplyOverlayPosition();
+
+    private void ApplyOverlayPosition()
+    {
+        if (binding) return;
+        if (!int.TryParse(OverlayX.Text,out int x) || !int.TryParse(OverlayY.Text,out int y) ||
+            x is < -10000 or > 10000 || y is < -10000 or > 10000)
+        {
+            OverlayX.Text = current.OverlayX.ToString();
+            OverlayY.Text = current.OverlayY.ToString();
+            Message?.Invoke("状态窗位置请填写 -10000 到 10000 的整数。");
+            return;
+        }
+        if (x != current.OverlayX || y != current.OverlayY)
+            Changed?.Invoke(current with { OverlayX=x,OverlayY=y });
     }
 
     private string? SelectFolder(string title,string folder)

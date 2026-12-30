@@ -55,18 +55,20 @@ internal static partial class Program
         var value=new DesktopOptions
         {
             CacheDirectory=folder,CopyInterval=0,GlobalKeys=false,Volume=26,UseAlias=true,
-            WatchImages=false,ImageDirectory=folder,ShowOverlay=false
+            WatchImages=false,ImageDirectory=folder,ShowOverlay=false,OverlayX=31,OverlayY=47
         };
         value.Save(folder);
         Check(DesktopOptions.Load(folder,out var warning)==value && warning==null,"desktop options round trip");
+        Check(DesktopOptions.Load(folder,out _ ) is {OverlayX:31,OverlayY:47},"overlay position settings round trip");
         (value with { Volume=999, CopyInterval=-5 }).Save(folder);
         Check(DesktopOptions.Load(folder,out _) is { Volume:100,CopyInterval:0 },"limit settings");
         File.WriteAllText(Path.Combine(folder,"desktop.json"),"{");
         Check(DesktopOptions.Load(folder,out warning) is { WatchImages:false,RemoveImages:false } && warning!=null,"disable cleanup on invalid preferences");
         var a=AudioCue.From(Lib.Get("ASH"),value);
-        Check(a.Text==Lib.Get("ASH").Alias && a.Chinese && a.Tone,"Chinese speech selection");
+        Check(a.Text==Lib.Get("ASH").Alias && a.Chinese && !a.Tone,"Chinese speech skips the leading beep");
         var b=AudioCue.From(Lib.Get("ACE"),value with {UseAlias=false,Volume=83});
-        Check(b.Text=="ace" && !b.Chinese && b.Volume==83,"English speech selection");
+        Check(b.Text=="ace" && !b.Chinese && b.Volume==83 && !b.Tone,"English speech skips the leading beep");
+        Check(AudioCue.From(Lib.Get("ACE"),value with {Announce=false,Beep=true}).Tone,"standalone prompt beep remains available");
         Check(AudioCue.From(Lib.Get("ASH"),value with {Announce=false,Beep=false}) is {Text:"",Tone:false},"mute controls");
         byte[] loud=b.ToneWave();
         byte[] quiet=(b with {Volume=20}).ToneWave();

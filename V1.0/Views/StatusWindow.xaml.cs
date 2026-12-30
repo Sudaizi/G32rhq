@@ -1,21 +1,62 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Interop;
 
 namespace FusionDesk.Views;
 
 public partial class StatusWindow : Window
 {
+    private const int GwlExStyle = -20;
+    private const long WsExTransparent = 0x20;
+    private const long WsExNoActivate = 0x08000000;
+    private const long WsExToolWindow = 0x80;
+    private const int WmNcHitTest = 0x0084;
+    private const int WmMouseActivate = 0x0021;
+    private const int HtTransparent = -1;
+    private const int MaNoActivate = 3;
     private (string Operator,bool Secondary)? last;
+    internal bool ClickThrough { get; private set; }
 
     public StatusWindow()
     {
         InitializeComponent();
-        Left = SystemParameters.WorkArea.Left + 14;
-        Top = SystemParameters.WorkArea.Top + 14;
+        SetPosition(14,14);
+        SourceInitialized += (_,_) => EnableClickThrough();
+    }
+
+    internal void SetPosition(int x,int y)
+    {
+        Left = SystemParameters.WorkArea.Left + x;
+        Top = SystemParameters.WorkArea.Top + y;
+    }
+
+    private void EnableClickThrough()
+    {
+        var helper = new WindowInteropHelper(this);
+        var source = HwndSource.FromHwnd(helper.Handle);
+        source?.AddHook(WindowMessage);
+        long style = GetWindowLongPtr(helper.Handle,GwlExStyle).ToInt64();
+        SetWindowLongPtr(helper.Handle,GwlExStyle,new IntPtr(style | WsExTransparent | WsExNoActivate | WsExToolWindow));
+        ClickThrough=true;
+    }
+
+    private static IntPtr WindowMessage(IntPtr hwnd,int message,IntPtr wParam,IntPtr lParam,ref bool handled)
+    {
+        if (message==WmNcHitTest)
+        {
+            handled=true;
+            return new IntPtr(HtTransparent);
+        }
+        if (message==WmMouseActivate)
+        {
+            handled=true;
+            return new IntPtr(MaNoActivate);
+        }
+        return IntPtr.Zero;
     }
 
     public void Refresh(Catalog catalog,DeskConfig config,bool enabled)
@@ -52,10 +93,10 @@ public partial class StatusWindow : Window
         }
     }
 
-    private void MoveWindow(object sender, MouseButtonEventArgs e)
-    {
-        if (!e.Handled && e.LeftButton==MouseButtonState.Pressed) DragMove();
-    }
 
-    private void HidePanel(object sender,RoutedEventArgs e) => Close();
+    [DllImport("user32.dll", EntryPoint="GetWindowLongPtrW", SetLastError=true)]
+    private static extern IntPtr GetWindowLongPtr(IntPtr hwnd,int index);
+
+    [DllImport("user32.dll", EntryPoint="SetWindowLongPtrW", SetLastError=true)]
+    private static extern IntPtr SetWindowLongPtr(IntPtr hwnd,int index,IntPtr value);
 }

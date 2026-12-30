@@ -200,7 +200,11 @@ internal static partial class Program
         try
         {
             Check(overlay.Topmost && !overlay.ShowActivated && overlay.Weapon2.FontSize>overlay.Weapon1.FontSize &&
-                overlay.Parts2.Text.Contains("握把") && overlay.OperatorLabel.Text.Contains("ALIBI"),"topmost overlay shows active equipment");
+                overlay.ClickThrough && !overlay.IsHitTestVisible && overlay.Parts2.Text.Contains("握把") &&
+                overlay.OperatorLabel.Text.Contains("ALIBI"),"overlay is click-through and shows active equipment");
+            overlay.SetPosition(31,47);
+            Check(Math.Abs(overlay.Left-(SystemParameters.WorkArea.Left+31))<1.5 &&
+                Math.Abs(overlay.Top-(SystemParameters.WorkArea.Top+47))<1.5,"overlay position follows settings");
             void SaveOverlay(string name)
             {
                 Pump();

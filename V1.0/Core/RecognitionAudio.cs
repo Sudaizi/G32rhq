@@ -14,7 +14,8 @@ internal sealed record AudioCue(string Text, bool Chinese, bool Tone, int Volume
     {
         bool alias = settings.UseAlias && !string.IsNullOrWhiteSpace(op.Alias);
         string name = alias ? op.Alias : op.Id.ToLowerInvariant();
-        return new(settings.Announce ? name : "", alias, settings.Beep, Math.Clamp(settings.Volume,0,100));
+        return new(settings.Announce ? name : "", alias, settings.Beep && !settings.Announce,
+            Math.Clamp(settings.Volume,0,100));
     }
 
     public byte[] ToneWave()

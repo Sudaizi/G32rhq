@@ -198,8 +198,13 @@ public partial class MainWindow
     private void ShowPanel(bool show)
     {
         if (!show) { statusWindow?.Close(); return; }
-        if (statusWindow!=null) return;
+        if (statusWindow!=null)
+        {
+            statusWindow.SetPosition(options.OverlayX,options.OverlayY);
+            return;
+        }
         statusWindow = new StatusWindow();
+        statusWindow.SetPosition(options.OverlayX,options.OverlayY);
         statusWindow.Closed += (_,_) =>
         {
             statusWindow = null;

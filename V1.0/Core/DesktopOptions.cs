@@ -18,6 +18,8 @@ internal sealed record DesktopOptions
     public Key PowerKey { get; init; } = Key.F7;
     public bool SyncChanges { get; init; } = true;
     public bool ShowOverlay { get; init; } = true;
+    public int OverlayX { get; init; } = 14;
+    public int OverlayY { get; init; } = 14;
     public string ImageDirectory { get; init; } = "";
     public bool WatchImages { get; init; } = true;
     public bool ApplyImages { get; init; } = true;
@@ -65,6 +67,7 @@ internal sealed record DesktopOptions
             foreach (string? path in new[]{options.CacheDirectory,options.ImageDirectory})
                 if (path == null || (path.Length != 0 && !Path.IsPathFullyQualified(path))) throw new InvalidDataException();
             return options with { CopyInterval = Math.Clamp(options.CopyInterval,0,3600), Volume = Math.Clamp(options.Volume,0,100),
+                OverlayX = Math.Clamp(options.OverlayX,-10000,10000), OverlayY = Math.Clamp(options.OverlayY,-10000,10000),
                 PowerKey = WeaponShortcuts.Allowed(options.PowerKey) ? options.PowerKey : Key.F7 };
         }
         catch (Exception e) when (GameSettingsLocator.FileError(e))

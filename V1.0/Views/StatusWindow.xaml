@@ -4,7 +4,7 @@
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         SizeToContent="Height" Width="310" WindowStartupLocation="Manual" Topmost="True"
         ShowActivated="False" ResizeMode="NoResize" ShowInTaskbar="False"
-        Foreground="White" FontFamily="{StaticResource Ui}"
+        IsHitTestVisible="False" Foreground="White" FontFamily="{StaticResource Ui}"
         TextOptions.TextFormattingMode="Display" Title="Fusion Desk 状态">
     <Window.Resources>
         <SolidColorBrush x:Key="Off" Color="#FF525D"/>
@@ -16,21 +16,10 @@
             <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
         </Style>
     </Window.Resources>
-    <Grid Name="OverlayRoot" Background="Transparent" MouseLeftButtonDown="MoveWindow" Cursor="SizeAll">
+    <Grid Name="OverlayRoot" Background="Transparent" IsHitTestVisible="False">
         <StackPanel Margin="7,5,10,7">
             <StackPanel.Effect><DropShadowEffect Color="#000000" ShadowDepth="1" Direction="270" Opacity="0.98" BlurRadius="3"/></StackPanel.Effect>
             <DockPanel LastChildFill="True">
-                <Button DockPanel.Dock="Right" Click="HidePanel" Content="×" FontSize="19" ToolTip="隐藏状态窗" Cursor="Hand">
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Visibility" Value="Hidden"/><Setter Property="Foreground" Value="White"/>
-                            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><ContentPresenter Margin="5,0"/></ControlTemplate></Setter.Value></Setter>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsMouseOver,ElementName=OverlayRoot}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
                 <TextBlock Name="OperatorLabel" Style="{StaticResource Name}" FontSize="19" VerticalAlignment="Center"/>
             </DockPanel>
             <StackPanel Name="FirstSlot" RenderTransformOrigin="0,0.5">
