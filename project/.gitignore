@@ -1,0 +1,8 @@
+/build/
+/.embeddedskills/
+*.uvguix.*
+*.uvoptx
+*.uvguix
+*.zip
+__pycache__/
+*.pyc

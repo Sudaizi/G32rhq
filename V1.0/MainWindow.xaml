@@ -1,0 +1,108 @@
+<Window x:Class="FusionDesk.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:FusionDesk.Views"
+Title="Fusion Desk  ·  V1.4.6" Width="1150" Height="805" MinWidth="954" MinHeight="610"
+        FontFamily="{StaticResource Ui}" FontSize="14" Foreground="{StaticResource Ink}"
+        Background="{StaticResource Canvas}" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        AllowDrop="True" PreviewDragOver="OnDrag" Drop="OnImageDropped" PreviewKeyDown="Shortcuts">
+    <Grid x:Name="Root" Background="{StaticResource Canvas}">
+        <Grid.RowDefinitions><RowDefinition Height="69"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Background="#121922" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="23,0,22,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Fill="{StaticResource Mint}" Data="M0,9 L7,0 35,0 28,9 Z M0,15 H24 L17,24 H10 L3,32 H0 Z"
+                          Width="29" Height="28" Stretch="Uniform"/>
+                    <TextBlock VerticalAlignment="Center" FontSize="21" FontFamily="{StaticResource Latin}" FontWeight="SemiBold" Margin="11,0,0,1">Fusion <Run Foreground="#A2B4C7" FontWeight="Normal">Desk</Run></TextBlock>
+                    <Border Name="VersionBadge" CornerRadius="4" Background="#22303D" Padding="6,3" Margin="10,2,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="V1.4.6" Foreground="{StaticResource Soft}" FontFamily="{StaticResource Number}" FontSize="11"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <StackPanel.Resources>
+                        <Style x:Key="PageLink" TargetType="RadioButton" BasedOn="{StaticResource Nav}">
+                            <Setter Property="Margin" Value="8,0"/>
+                        </Style>
+                    </StackPanel.Resources>
+                    <RadioButton x:Name="LoadoutsTab" Style="{StaticResource PageLink}" GroupName="Pages" Checked="Navigate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="M10,1 L19,6 10,11 1,6 Z M1,10 L10,15 19,10 M1,14 L10,19 19,14"/>
+                            <TextBlock Text="配装管理" Margin="9,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="VisionTab" Style="{StaticResource PageLink}" GroupName="Pages" Checked="Navigate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="M1,7 V2 H6 M14,2 H19 V7 M19,13 V18 H14 M6,18 H1 V13 M1,10 H19"/>
+                            <TextBlock Text="画面识别" Margin="9,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="SenseTab" Style="{StaticResource PageLink}" GroupName="Pages" Checked="Navigate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="M1,5 H5 M11,5 H19 M5,5 A3,3 0 1 0 11,5 A3,3 0 1 0 5,5 M1,15 H10 M16,15 H19 M10,15 A3,3 0 1 0 16,15 A3,3 0 1 0 10,15"/>
+                            <TextBlock Text="灵敏度" Margin="9,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="BoardTab" Style="{StaticResource PageLink}" GroupName="Pages" Checked="Navigate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="M4,4 H16 V16 H4 Z M7,7 H13 V13 H7 Z M7,1 V4 M13,1 V4 M7,16 V19 M13,16 V19 M1,7 H4 M1,13 H4 M16,7 H19 M16,13 H19"/>
+                            <TextBlock Text="板卡配置" Margin="9,0,0,0"/>
+                            <Ellipse Name="BoardDot" Width="6" Height="6" Margin="6,1,0,0" Fill="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="StealthTab" Style="{StaticResource PageLink}" GroupName="Pages" Checked="Navigate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="M2,10 Q10,2 18,10 Q10,18 2,10 Z M12,10 A2,2 0 1 1 8,10 A2,2 0 1 1 12,10"/>
+                            <TextBlock Text="进程伪装" Margin="9,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="SettingsTab" Style="{StaticResource PageLink}" GroupName="Pages" Checked="Navigate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="M10,2 L13,4 16,4 18,7 17,10 18,13 16,16 13,16 10,18 7,16 4,16 2,13 3,10 2,7 4,4 7,4 Z M13,10 A3,3 0 1 1 7,10 A3,3 0 1 1 13,10"/>
+                            <TextBlock Text="设置" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Name="SavePanel" Orientation="Horizontal">
+                        <Ellipse Name="SaveMark" Width="6" Height="6" Fill="{StaticResource Mint}" Margin="0,0,8,0"/>
+                        <TextBlock Name="SaveStatus" Foreground="{StaticResource Soft}" FontSize="12" Text="本地配置" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Name="QuickStop" Click="EmergencyStop" Padding="11,5" MinHeight="31" Visibility="Collapsed" Content="停止"
+                            Foreground="#FFABAB" Background="#362329" BorderBrush="#663A41" ToolTip="停止板载配置 · Esc"/>
+                    <Rectangle Width="1" Height="18" Fill="{StaticResource Line}" Margin="18,0,11,0"/>
+                    <Button x:Name="MenuAnchor" Click="ToggleMenu" Style="{StaticResource Flat}" Foreground="{StaticResource Ink}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="配置"/><Path Stroke="{StaticResource Soft}" StrokeThickness="1.5" Margin="8,2,0,0" VerticalAlignment="Center" Data="M1,1 L5,5 9,1"/>
+                        </StackPanel>
+                    </Button>
+                    <Popup Name="ConfigMenu" PlacementTarget="{Binding ElementName=MenuAnchor}" Placement="Bottom"
+                           HorizontalOffset="-158" VerticalOffset="5" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                        <Border Style="{StaticResource Card}" Background="#1D2936" Width="220" Padding="6">
+                            <StackPanel>
+                                <Button x:Name="PanelToggle" Click="TogglePanel" Content="显示状态窗" Style="{StaticResource MenuButton}"/>
+                                <Button x:Name="KeysToggle" Click="ToggleKeys" Content="全局切换武器    1 / 2" Style="{StaticResource MenuButton}"/>
+                                <Rectangle Height="1" Margin="6,5" Fill="#374755"/>
+                                <Button Click="Import" Content="导入配置…" Style="{StaticResource MenuButton}"/>
+                                <Button Click="Export" Content="导出配置…" Style="{StaticResource MenuButton}"/>
+                                <Rectangle Height="1" Margin="6,5" Fill="#374755"/>
+                                <Button Click="OpenFolder" Content="打开配置目录" Style="{StaticResource MenuButton}"/>
+                                <Rectangle Height="1" Margin="6,5" Fill="#374755"/>
+                                <Button Click="ExitClick" Content="退出程序" Foreground="{StaticResource Error}" Style="{StaticResource MenuButton}"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <views:LoadoutsView Grid.Row="1" x:Name="Loadouts"/>
+        <views:VisionView Grid.Row="1" x:Name="Vision" Visibility="Collapsed"/>
+        <views:SensitivityView Grid.Row="1" x:Name="Sense" Visibility="Collapsed"/>
+        <views:BoardView Grid.Row="1" x:Name="Device" Visibility="Collapsed"/>
+        <views:StealthView Grid.Row="1" x:Name="Stealth" Visibility="Collapsed"/>
+        <views:OptionsView Grid.Row="1" x:Name="Preferences" Visibility="Collapsed"/>
+        <Border x:Name="Notice" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="12,0,12,24" MaxWidth="700"
+                Visibility="Collapsed" Padding="19,12" Background="#F5273945" BorderBrush="#496072"
+                BorderThickness="1" CornerRadius="8" IsHitTestVisible="False">
+            <TextBlock x:Name="NoticeText" FontSize="13" TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>

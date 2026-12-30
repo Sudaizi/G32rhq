@@ -1,0 +1,5 @@
+# EIDE/pyOCD configuration for the GD32H759IM target.
+pack: "D:/Keil 5/ARM/Pack/.Download/GigaDevice.GD32H73x_75x_DFP.1.6.0.pack"
+target_override: gd32h759im
+frequency: 100000
+connect_mode: halt

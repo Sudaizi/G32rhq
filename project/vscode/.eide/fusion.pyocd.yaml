@@ -1,0 +1,11 @@
+# pyOCD configuration for the on-board WCH-Link to GD32H759IM.
+# Avoid hardware nRESET because the CH32V305 bridge can leave JTAG_RST low.
+pack: "D:/Keil 5/ARM/Pack/.Download/GigaDevice.GD32H73x_75x_DFP.1.6.0.pack"
+target_override: gd32h759im
+dap_protocol: swd
+frequency: 100000
+connect_mode: halt
+reset_type: system
+load.pre_reset: off
+load.post_reset: system
+resume_on_disconnect: true

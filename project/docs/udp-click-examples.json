@@ -1,0 +1,162 @@
+{
+  "protocol": "F2",
+  "encoding": "ASCII",
+  "address": "192.168.77.1",
+  "port": 4759,
+  "heartbeat_ms": 250,
+  "active_timeout_ms": 1000,
+  "idle_timeout_ms": 3500,
+  "click_reply_fields": [
+    "F2",
+    "seq",
+    "CLICK",
+    "enabled",
+    "mode",
+    "rpm",
+    "hold_ms",
+    "limit_ms",
+    "active",
+    "down",
+    "count"
+  ],
+  "timing_reply_fields": [
+    "F2",
+    "seq",
+    "TIMING",
+    "min_ms",
+    "max_ms",
+    "last_ms"
+  ],
+  "examples": [
+    {
+      "at_ms": 0,
+      "request": "F2 1 TRACK GET",
+      "response": "F2 1 OK 00000001-0000-8759-8000-000200000003 0 1 0 0 0 0 0 0 TRACK 811 16918324 65535 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"
+    },
+    {
+      "at_ms": 1,
+      "request": "F2 2 CLICK GET",
+      "response": "F2 2 CLICK 0 0 0 0 0 0 0 0"
+    },
+    {
+      "at_ms": 2,
+      "request": "F2 3 CLICK SET 1 600 20 0",
+      "response": "F2 3 CLICK 1 1 600 20 0 0 0 0"
+    },
+    {
+      "at_ms": 10,
+      "request": "F2 4 CLICK GET",
+      "response": "F2 4 CLICK 1 1 600 20 0 1 1 1",
+      "note": "10 ms 时按下实体左键"
+    },
+    {
+      "at_ms": 30,
+      "request": "F2 5 CLICK GET",
+      "response": "F2 5 CLICK 1 1 600 20 0 1 0 1",
+      "note": "左键仍按住，第一拍已松开"
+    },
+    {
+      "at_ms": 113,
+      "request": "F2 6 CLICK GET",
+      "response": "F2 6 CLICK 1 1 600 20 0 1 1 2",
+      "note": "本轮第二拍按下，实际间隔随抽样变化"
+    },
+    {
+      "at_ms": 116,
+      "request": "F2 7 CLICK GET",
+      "response": "F2 7 CLICK 1 1 600 20 0 0 0 2",
+      "note": "116 ms 时松开实体左键"
+    },
+    {
+      "at_ms": 120,
+      "request": "F2 8 CLICK OFF",
+      "response": "F2 8 CLICK 0 0 0 0 0 0 0 0"
+    },
+    {
+      "at_ms": 130,
+      "request": "F2 9 TRACK SET 810 16918324 CLICK 600 20 0",
+      "response": "F2 9 OK 00000001-0000-8759-8000-000200000003 1 1 0 0 0 0 0 0 TRACK 811 16918324 810 0 800 50000 50000 50000 2000000 84000 100 100 0 10 0 0 1 0"
+    },
+    {
+      "at_ms": 131,
+      "request": "F2 10 CLICK GET",
+      "response": "F2 10 CLICK 1 0 600 20 0 0 0 0"
+    },
+    {
+      "at_ms": 140,
+      "request": "F2 11 TRACK SET 810 1 800 50 50 50 0.02 84 100 100 0 16918324 CLICK 750 18 1500",
+      "response": "F2 11 OK 00000001-0000-8759-8000-000200000003 1 1 0 0 0 0 0 0 TRACK 811 16918324 810 1 800 50000 50000 50000 2000000 84000 100 100 0 10 0 0 1 0"
+    },
+    {
+      "at_ms": 141,
+      "request": "F2 12 CLICK GET",
+      "response": "F2 12 CLICK 1 1 750 18 1500 0 0 0"
+    },
+    {
+      "at_ms": 250,
+      "request": "F2 13 TRACK GET",
+      "response": "F2 13 OK 00000001-0000-8759-8000-000200000003 1 1 0 0 0 0 0 0 TRACK 811 16918324 810 1 800 50000 50000 50000 2000000 84000 100 100 0 10 0 0 1 0"
+    },
+    {
+      "at_ms": 260,
+      "request": "F2 14 CLICK SET 0 600 20",
+      "response": "F2 14 ERR MODE"
+    },
+    {
+      "at_ms": 261,
+      "request": "F2 15 CLICK GET",
+      "response": "F2 15 CLICK 0 0 0 0 0 0 0 0"
+    },
+    {
+      "at_ms": 270,
+      "request": "F2 16 CLICK SET 1 600 93",
+      "response": "F2 16 ERR RANGE"
+    },
+    {
+      "at_ms": 280,
+      "request": "F2 17 CLICK SET 1 600 20",
+      "response": "F2 17 CLICK 1 1 600 20 0 0 0 0"
+    },
+    {
+      "at_ms": 290,
+      "request": "F2 18 TRACK SET 810 1 800 50 50 50 0.02 84 100 100 0 16918324",
+      "response": "F2 18 OK 00000001-0000-8759-8000-000200000003 1 1 0 0 0 0 0 0 TRACK 811 16918324 810 1 800 50000 50000 50000 2000000 84000 100 100 0 10 0 0 1 0"
+    },
+    {
+      "at_ms": 291,
+      "request": "F2 19 CLICK GET",
+      "response": "F2 19 CLICK 0 0 0 0 0 0 0 0"
+    },
+    {
+      "at_ms": 300,
+      "request": "F2 20 STOP",
+      "response": "F2 20 OK 00000001-0000-8759-8000-000200000003 0 1 0 0 0 0 0 0"
+    },
+    {
+      "at_ms": 310,
+      "request": "F2 21 CLICK TIMING",
+      "response": "F2 21 TIMING 0 0 0"
+    },
+    {
+      "at_ms": 320,
+      "request": "F2 22 CLICK SET 1 600 20",
+      "response": "F2 22 CLICK 1 1 600 20 0 0 0 0"
+    },
+    {
+      "at_ms": 325,
+      "request": "F2 23 CLICK TIMING",
+      "response": "F2 23 TIMING 100 105 0"
+    },
+    {
+      "at_ms": 431,
+      "request": "F2 24 CLICK TIMING",
+      "response": "F2 24 TIMING 100 105 101",
+      "note": "330 ms 按下左键，本轮第二次按下时查询"
+    },
+    {
+      "at_ms": 440,
+      "request": "F2 25 STOP",
+      "response": "F2 25 OK 00000001-0000-8759-8000-000200000003 0 1 0 0 0 0 0 0"
+    }
+  ]
+}

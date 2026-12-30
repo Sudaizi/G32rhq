@@ -1,0 +1,3802 @@
+{
+  "Operators": [
+    {
+      "Id": "ACE",
+      "Alias": "水切",
+      "Primary": [
+        "AK-12",
+        "M1014"
+      ],
+      "Secondary": [
+        "P9"
+      ]
+    },
+    {
+      "Id": "ALIBI",
+      "Alias": "章鱼妹",
+      "Primary": [
+        "Mx4 Storm",
+        "ACS12"
+      ],
+      "Secondary": [
+        "KERATOS .357",
+        "Bailiff 410"
+      ]
+    },
+    {
+      "Id": "AMARU",
+      "Alias": "小飞侠",
+      "Primary": [
+        "G8A1",
+        "SuperNova"
+      ],
+      "Secondary": [
+        "SMG-11",
+        "ITA12S",
+        "GONNE-6"
+      ]
+    },
+    {
+      "Id": "ARUNI",
+      "Alias": "炎阳门",
+      "Primary": [
+        "P10 RONI",
+        "Mk 14 EBR"
+      ],
+      "Secondary": [
+        "PRB92"
+      ]
+    },
+    {
+      "Id": "ASH",
+      "Alias": "五速无头怪",
+      "Primary": [
+        "R4-C",
+        "G36C"
+      ],
+      "Secondary": [
+        "M45 MEUSOC",
+        "5.7 USG"
+      ]
+    },
+    {
+      "Id": "AZAMI",
+      "Alias": "苦无妹",
+      "Primary": [
+        "9x19VSN",
+        "ACS12"
+      ],
+      "Secondary": [
+        "D-50"
+      ]
+    },
+    {
+      "Id": "BANDIT",
+      "Alias": "电箱",
+      "Primary": [
+        "MP7",
+        "M870"
+      ],
+      "Secondary": [
+        "P12",
+        "KERATOS .357"
+      ]
+    },
+    {
+      "Id": "BLACKBEARD",
+      "Alias": "枪盾",
+      "Primary": [
+        "HULL Shield",
+        "MK17 CQB",
+        "SR-25"
+      ],
+      "Secondary": [
+        "MK17 CQB",
+        "SR-25"
+      ]
+    },
+    {
+      "Id": "BLITZ",
+      "Alias": "闪盾",
+      "Primary": [
+        "G52-Tactical Shield"
+      ],
+      "Secondary": [
+        "P12"
+      ]
+    },
+    {
+      "Id": "BRAVA",
+      "Alias": "牛头车",
+      "Primary": [
+        "PARA-308",
+        "CAMRS"
+      ],
+      "Secondary": [
+        "USP40",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "BUCK",
+      "Alias": "万能钥匙",
+      "Primary": [
+        "C8-SFW",
+        "CAMRS"
+      ],
+      "Secondary": [
+        "MK1 9mm"
+      ]
+    },
+    {
+      "Id": "CAPITAO",
+      "Alias": "巴西队长",
+      "Primary": [
+        "M249",
+        "PARA-308",
+        "PMR90A2"
+      ],
+      "Secondary": [
+        "PRB92",
+        "GONNE-6"
+      ]
+    },
+    {
+      "Id": "CASTLE",
+      "Alias": "龙鳞板",
+      "Primary": [
+        "UMP45",
+        "M1014"
+      ],
+      "Secondary": [
+        "5.7 USG",
+        "M45 MEUSOC",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "CAVEIRA",
+      "Alias": "女鬼",
+      "Primary": [
+        "M12",
+        "SPAS-15"
+      ],
+      "Secondary": [
+        "LUISON"
+      ]
+    },
+    {
+      "Id": "CLASH",
+      "Alias": "电盾",
+      "Primary": [
+        "CCE Shield",
+        "P10-C",
+        "SPSMG9",
+        "Super Shorty"
+      ],
+      "Secondary": [
+        "P10-C",
+        "SPSMG9",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "DEIMOS",
+      "Alias": "大反派",
+      "Primary": [
+        "AK-74M",
+        "M590A1"
+      ],
+      "Secondary": [
+        ".44 Vendetta"
+      ]
+    },
+    {
+      "Id": "DENARI",
+      "Alias": "绊线",
+      "Primary": [
+        "SCORPION EVO 3 A1",
+        "FMG-9"
+      ],
+      "Secondary": [
+        "Glaive-12",
+        "P226 Mk 25"
+      ]
+    },
+    {
+      "Id": "DOC",
+      "Alias": "医生",
+      "Primary": [
+        "MP5",
+        "P90",
+        "SG-CQB"
+      ],
+      "Secondary": [
+        "P9",
+        "LFP586",
+        "Bailiff 410"
+      ]
+    },
+    {
+      "Id": "DOKKAEBI",
+      "Alias": "电话妹",
+      "Primary": [
+        "XK23",
+        "Mk 14 EBR",
+        "BOSG.12.2"
+      ],
+      "Secondary": [
+        "SMG-12",
+        "C75 Auto",
+        "GONNE-6"
+      ]
+    },
+    {
+      "Id": "ECHO",
+      "Alias": "肥宅",
+      "Primary": [
+        "MP5SD"
+      ],
+      "Secondary": [
+        "P229",
+        "BEARING 9"
+      ]
+    },
+    {
+      "Id": "ELA",
+      "Alias": "震撼棒",
+      "Primary": [
+        "SCORPION EVO 3 A1",
+        "FO-12"
+      ],
+      "Secondary": [
+        "RG15"
+      ]
+    },
+    {
+      "Id": "FENRIR",
+      "Alias": "芬尼尔",
+      "Primary": [
+        "MP7",
+        "SASG-12"
+      ],
+      "Secondary": [
+        "5.7 USG",
+        "Bailiff 410"
+      ]
+    },
+    {
+      "Id": "FINKA",
+      "Alias": "激素",
+      "Primary": [
+        "6P41",
+        "SPEAR .308",
+        "SASG-12"
+      ],
+      "Secondary": [
+        "GSH-18",
+        "PMM"
+      ]
+    },
+    {
+      "Id": "FLORES",
+      "Alias": "炸弹车",
+      "Primary": [
+        "AR33",
+        "SR-25",
+        "T-95 LSW"
+      ],
+      "Secondary": [
+        "GSH-18"
+      ]
+    },
+    {
+      "Id": "FROST",
+      "Alias": "夹子妹",
+      "Primary": [
+        "9mm C1",
+        "Super 90"
+      ],
+      "Secondary": [
+        "MK1 9mm",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "FUZE",
+      "Alias": "咚咚咚",
+      "Primary": [
+        "AK-12",
+        "6P41",
+        "PMM",
+        "GSH-18"
+      ],
+      "Secondary": [
+        "PMM",
+        "GSH-18"
+      ]
+    },
+    {
+      "Id": "GLAZ",
+      "Alias": "嘎子",
+      "Primary": [
+        "OTs-03"
+      ],
+      "Secondary": [
+        "PMM",
+        "BEARING 9"
+      ]
+    },
+    {
+      "Id": "GOYO",
+      "Alias": "火山罐",
+      "Primary": [
+        "VECTOR .45 ACP",
+        "TCSG12"
+      ],
+      "Secondary": [
+        "P229"
+      ]
+    },
+    {
+      "Id": "GRIDLOCK",
+      "Alias": "地刺",
+      "Primary": [
+        "F90",
+        "M249 SAW"
+      ],
+      "Secondary": [
+        "SDP 9mm",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "GRIM",
+      "Alias": "小蜜蜂",
+      "Primary": [
+        "552 COMMANDO",
+        "SG-CQB"
+      ],
+      "Secondary": [
+        "P229",
+        "Bailiff 410"
+      ]
+    },
+    {
+      "Id": "HIBANA",
+      "Alias": "火花",
+      "Primary": [
+        "TYPE-89",
+        "SuperNova",
+        "PMR90A2"
+      ],
+      "Secondary": [
+        "P229",
+        "BEARING 9"
+      ]
+    },
+    {
+      "Id": "IANA",
+      "Alias": "白毛",
+      "Primary": [
+        "ARX200",
+        "G36C"
+      ],
+      "Secondary": [
+        "MK1 9mm",
+        "GONNE-6"
+      ]
+    },
+    {
+      "Id": "IQ",
+      "Alias": "",
+      "Primary": [
+        "552 COMMANDO",
+        "G8A1",
+        "AUG A2"
+      ],
+      "Secondary": [
+        "P12"
+      ]
+    },
+    {
+      "Id": "JACKAL",
+      "Alias": "脚气",
+      "Primary": [
+        "C7E",
+        "PDW9",
+        "ITA12L"
+      ],
+      "Secondary": [
+        "USP40",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "JAGER",
+      "Alias": "耶格",
+      "Primary": [
+        "416-C CARBINE",
+        "MBZ-19",
+        "M870"
+      ],
+      "Secondary": [
+        "P12",
+        "P10-C"
+      ]
+    },
+    {
+      "Id": "KAID",
+      "Alias": "电爪",
+      "Primary": [
+        "AUG A3",
+        "TCSG12"
+      ],
+      "Secondary": [
+        ".44 MAG SEMI-AUTO",
+        "LFP586"
+      ]
+    },
+    {
+      "Id": "KALI",
+      "Alias": "大狙",
+      "Primary": [
+        "CSRX 300"
+      ],
+      "Secondary": [
+        "P226 Mk 25",
+        "SPSMG9",
+        "C75 Auto"
+      ]
+    },
+    {
+      "Id": "KAPKAN",
+      "Alias": "EDD",
+      "Primary": [
+        "9x19VSN",
+        "SASG-12"
+      ],
+      "Secondary": [
+        "PMM",
+        "GSH-18"
+      ]
+    },
+    {
+      "Id": "LESION",
+      "Alias": "刘醒",
+      "Primary": [
+        "T-5 SMG",
+        "SIX12 SD"
+      ],
+      "Secondary": [
+        "Q-929",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "LION",
+      "Alias": "狮子",
+      "Primary": [
+        "V308",
+        "417",
+        "SG-CQB"
+      ],
+      "Secondary": [
+        "P9",
+        "LFP586"
+      ]
+    },
+    {
+      "Id": "MAESTRO",
+      "Alias": "斜眼",
+      "Primary": [
+        "ALDA 5.56",
+        "ACS12"
+      ],
+      "Secondary": [
+        "KERATOS .357",
+        "Bailiff 410"
+      ]
+    },
+    {
+      "Id": "MAVERICK",
+      "Alias": "小马哥",
+      "Primary": [
+        "M4",
+        "AR-15.50"
+      ],
+      "Secondary": [
+        "1911 TACOPS",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "MELUSI",
+      "Alias": "蜂鸣器",
+      "Primary": [
+        "MP5",
+        "Super 90"
+      ],
+      "Secondary": [
+        "RG15",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "MIRA",
+      "Alias": "黑镜",
+      "Primary": [
+        "VECTOR .45 ACP",
+        "ITA12L"
+      ],
+      "Secondary": [
+        "USP40",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "MONTAGNE",
+      "Alias": "大盾",
+      "Primary": [
+        "P9",
+        "LFP586",
+        "LE ROC Shield"
+      ],
+      "Secondary": [
+        "P9",
+        "LFP586"
+      ]
+    },
+    {
+      "Id": "MOZZIE",
+      "Alias": "偷车贼",
+      "Primary": [
+        "COMMANDO 9",
+        "P10 RONI"
+      ],
+      "Secondary": [
+        "SDP 9mm",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "MUTE",
+      "Alias": "Wifi",
+      "Primary": [
+        "MP5K",
+        "M590A1"
+      ],
+      "Secondary": [
+        "P226 Mk 25",
+        "SMG-11"
+      ]
+    },
+    {
+      "Id": "NOKK",
+      "Alias": "水鬼",
+      "Primary": [
+        "FMG-9",
+        "SIX12 SD",
+        "PMR90A2"
+      ],
+      "Secondary": [
+        "5.7 USG",
+        "D-50"
+      ]
+    },
+    {
+      "Id": "NOMAD",
+      "Alias": "气震锥",
+      "Primary": [
+        "AK-74M",
+        "ARX200"
+      ],
+      "Secondary": [
+        "PRB92",
+        ".44 MAG SEMI-AUTO"
+      ]
+    },
+    {
+      "Id": "NOOR",
+      "Alias": "钻头",
+      "Primary": [
+        "COMMANDO 9",
+        "ALDA 5.56"
+      ],
+      "Secondary": [
+        "1911 TACOPS",
+        "Bailiff 410"
+      ]
+    },
+    {
+      "Id": "ORYX",
+      "Alias": "牛牛",
+      "Primary": [
+        "T-5 SMG",
+        "SPAS-12"
+      ],
+      "Secondary": [
+        "Bailiff 410",
+        "USP40",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "OSA",
+      "Alias": "玻璃盾",
+      "Primary": [
+        "556XI",
+        "PDW9"
+      ],
+      "Secondary": [
+        "PMM"
+      ]
+    },
+    {
+      "Id": "PULSE",
+      "Alias": "心跳",
+      "Primary": [
+        "UMP45",
+        "M1014"
+      ],
+      "Secondary": [
+        "M45 MEUSOC",
+        "5.7 USG",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "RAM",
+      "Alias": "推土车",
+      "Primary": [
+        "R4-C",
+        "LMG-E"
+      ],
+      "Secondary": [
+        "MK1 9mm"
+      ]
+    },
+    {
+      "Id": "RAUORA",
+      "Alias": "钢门",
+      "Primary": [
+        "XK23",
+        "M249",
+        "417"
+      ],
+      "Secondary": [
+        "GSH-18",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "ROOK",
+      "Alias": "盒饭",
+      "Primary": [
+        "P90",
+        "MP5"
+      ],
+      "Secondary": [
+        "P9",
+        "LFP586",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "SENS",
+      "Alias": "光幕",
+      "Primary": [
+        "POF-9",
+        "XK23",
+        "417"
+      ],
+      "Secondary": [
+        "SDP 9mm"
+      ]
+    },
+    {
+      "Id": "SENTRY",
+      "Alias": "哨兵",
+      "Primary": [
+        "COMMANDO 9",
+        "M870",
+        "TCSG12"
+      ],
+      "Secondary": [
+        "C75 Auto",
+        "Super Shorty"
+      ]
+    },
+    {
+      "Id": "SKOPOS",
+      "Alias": "机器人",
+      "Primary": [
+        "PCX-33"
+      ],
+      "Secondary": [
+        "P229"
+      ]
+    },
+    {
+      "Id": "SLEDGE",
+      "Alias": "大锤",
+      "Primary": [
+        "L85A2",
+        "M590A1"
+      ],
+      "Secondary": [
+        "P226 Mk 25",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "SMOKE",
+      "Alias": "毒气",
+      "Primary": [
+        "FMG-9",
+        "M590A1"
+      ],
+      "Secondary": [
+        "P226 Mk 25",
+        "SMG-11"
+      ]
+    },
+    {
+      "Id": "SOLID SNAKE",
+      "Alias": "蛇叔",
+      "Primary": [
+        "F2",
+        "PMR90A2"
+      ],
+      "Secondary": [
+        "TACIT.45"
+      ]
+    },
+    {
+      "Id": "SOLIS",
+      "Alias": "兔子",
+      "Primary": [
+        "P90",
+        "ITA12L"
+      ],
+      "Secondary": [
+        "SMG-11"
+      ]
+    },
+    {
+      "Id": "STRIKER",
+      "Alias": "前锋",
+      "Primary": [
+        "M4",
+        "M249",
+        "SR-25"
+      ],
+      "Secondary": [
+        "5.7 USG",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "TACHANKA",
+      "Alias": "机枪哥",
+      "Primary": [
+        "DP27",
+        "9x19VSN"
+      ],
+      "Secondary": [
+        "PMM",
+        "GSH-18",
+        "BEARING 9"
+      ]
+    },
+    {
+      "Id": "THATCHER",
+      "Alias": "EMP",
+      "Primary": [
+        "L85A2",
+        "AR33",
+        "M590A1",
+        "PMR90A2"
+      ],
+      "Secondary": [
+        "P226 Mk 25"
+      ]
+    },
+    {
+      "Id": "THERMITE",
+      "Alias": "热切",
+      "Primary": [
+        "556XI",
+        "M1014"
+      ],
+      "Secondary": [
+        "5.7 USG",
+        "M45 MEUSOC",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "THORN",
+      "Alias": "剃刀花",
+      "Primary": [
+        "UZK50GI",
+        "M870"
+      ],
+      "Secondary": [
+        "1911 TACOPS",
+        "C75 Auto"
+      ]
+    },
+    {
+      "Id": "THUNDERBIRD",
+      "Alias": "雷鸟",
+      "Primary": [
+        "SPEAR .308",
+        "MBZ-19",
+        "SPAS-15"
+      ],
+      "Secondary": [
+        "BEARING 9",
+        "Q-929",
+        "ITA12S"
+      ]
+    },
+    {
+      "Id": "TUBARAO",
+      "Alias": "冰罐",
+      "Primary": [
+        "MPX",
+        "AR-15.50"
+      ],
+      "Secondary": [
+        "P226 Mk 25"
+      ]
+    },
+    {
+      "Id": "TWITCH",
+      "Alias": "电车",
+      "Primary": [
+        "F2",
+        "417",
+        "SG-CQB"
+      ],
+      "Secondary": [
+        "P9",
+        "LFP586"
+      ]
+    },
+    {
+      "Id": "VALKYRIE",
+      "Alias": "女武神",
+      "Primary": [
+        "MPX",
+        "SPAS-12"
+      ],
+      "Secondary": [
+        "D-50",
+        "Glaive-12"
+      ]
+    },
+    {
+      "Id": "VIGIL",
+      "Alias": "男鬼",
+      "Primary": [
+        "K1A",
+        "BOSG.12.2"
+      ],
+      "Secondary": [
+        "SMG-12",
+        "C75 Auto"
+      ]
+    },
+    {
+      "Id": "WAMAI",
+      "Alias": "飞盘",
+      "Primary": [
+        "AUG A2",
+        "MP5K"
+      ],
+      "Secondary": [
+        "P12",
+        "KERATOS .357"
+      ]
+    },
+    {
+      "Id": "WARDEN",
+      "Alias": "鲁迅",
+      "Primary": [
+        "MPX",
+        "MBZ-19",
+        "M590A1"
+      ],
+      "Secondary": [
+        "P10-C",
+        "SMG-12"
+      ]
+    },
+    {
+      "Id": "YING",
+      "Alias": "莹",
+      "Primary": [
+        "T-95 LSW",
+        "SIX12"
+      ],
+      "Secondary": [
+        "Q-929",
+        "Reaper MK2"
+      ]
+    },
+    {
+      "Id": "ZERO",
+      "Alias": "鱼叔",
+      "Primary": [
+        "SC3000K",
+        "MP7"
+      ],
+      "Secondary": [
+        "5.7 USG",
+        "GONNE-6"
+      ]
+    },
+    {
+      "Id": "ZOFIA",
+      "Alias": "索菲亚",
+      "Primary": [
+        "LMG-E",
+        "M762"
+      ],
+      "Secondary": [
+        "RG15"
+      ]
+    }
+  ],
+  "Weapons": {
+    ".44 MAG SEMI-AUTO": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": [],
+      "SingleShot": true
+    },
+    ".44 Vendetta": {
+      "Scopes": [],
+      "Barrels": [
+        "制退"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "1911 TACOPS": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "416-C CARBINE": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "417": {
+      "Scopes": [
+        "1.0x",
+        "2.5x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "5.7 USG": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "552 COMMANDO": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "556XI": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "6P41": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "9mm C1": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "9x19VSN": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "ACS12": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "AK-12": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "AK-74M": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "ALDA 5.56": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "垂直"
+      ]
+    },
+    "AR-15.50": {
+      "Scopes": [
+        "1.0x",
+        "2.5x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "AR33": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "ARX200": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "AUG A2": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": []
+    },
+    "AUG A3": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "BEARING 9": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "BOSG.12.2": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "Bailiff 410": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "C75 Auto": {
+      "Scopes": [],
+      "Barrels": [
+        "消音"
+      ],
+      "Grips": []
+    },
+    "C7E": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "C8-SFW": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "CAMRS": {
+      "Scopes": [
+        "1.0x",
+        "2.5x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "CCE Shield": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": []
+    },
+    "COMMANDO 9": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "CSRX 300": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": []
+    },
+    "D-50": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "DP27": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "F2": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "F90": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "FMG-9": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "FO-12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "G36C": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "G52-Tactical Shield": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": []
+    },
+    "G8A1": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "GONNE-6": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": []
+    },
+    "GSH-18": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "Glaive-12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消音"
+      ],
+      "Grips": []
+    },
+    "HULL Shield": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": []
+    },
+    "ITA12L": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "ITA12S": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "K1A": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "KERATOS .357": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "L85A2": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "LE ROC Shield": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": []
+    },
+    "LFP586": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "LMG-E": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "LUISON": {
+      "Scopes": [],
+      "Barrels": [],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "M1014": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "M12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "M249": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "M249 SAW": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "M4": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "M45 MEUSOC": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "M590A1": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "M762": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "M870": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "MBZ-19": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "MK1 9mm": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "MK17 CQB": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "MP5": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "MP5K": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "MP5SD": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "MP7": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "MPX": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "Mk 14 EBR": {
+      "Scopes": [
+        "1.0x",
+        "2.5x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "Mx4 Storm": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "OTs-03": {
+      "Scopes": [
+        "1.0x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "P10 RONI": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "P10-C": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "P12": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "P226 Mk 25": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "P229": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "P9": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "P90": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "PARA-308": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "PCX-33": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "PDW9": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "PMM": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "PMR90A2": {
+      "Scopes": [
+        "1.0x",
+        "2.5x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "POF-9": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "PRB92": {
+      "Scopes": [],
+      "Barrels": [
+        "消音",
+        "制退"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "Q-929": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "R4-C": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "RG15": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "Reaper MK2": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": []
+    },
+    "SASG-12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SC3000K": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SCORPION EVO 3 A1": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SDP 9mm": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "SG-CQB": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SIX12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "SIX12 SD": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "SMG-11": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SMG-12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SPAS-12": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "SPAS-15": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "SPEAR .308": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "SPSMG9": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": []
+    },
+    "SR-25": {
+      "Scopes": [
+        "1.0x",
+        "2.5x",
+        "3.5x"
+      ],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "Super 90": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "Super Shorty": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [],
+      "Grips": []
+    },
+    "SuperNova": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消音"
+      ],
+      "Grips": []
+    },
+    "T-5 SMG": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "T-95 LSW": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "TACIT.45": {
+      "Scopes": [],
+      "Barrels": [
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "TCSG12": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ],
+      "SingleShot": true
+    },
+    "TYPE-89": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "UMP45": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "USP40": {
+      "Scopes": [],
+      "Barrels": [
+        "制退",
+        "消音"
+      ],
+      "Grips": [],
+      "SingleShot": true
+    },
+    "UZK50GI": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "V308": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "VECTOR .45 ACP": {
+      "Scopes": [
+        "1.0x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    },
+    "XK23": {
+      "Scopes": [
+        "1.0x",
+        "2.5x"
+      ],
+      "Barrels": [
+        "消焰",
+        "补偿",
+        "制退",
+        "消音",
+        "延长"
+      ],
+      "Grips": [
+        "水平",
+        "拐角",
+        "垂直"
+      ]
+    }
+  },
+  "Layouts": [
+    {
+      "Id": "1600*900 16:9",
+      "Width": 1600,
+      "Height": 900,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 618,
+          "Y": 204,
+          "Width": 139,
+          "Height": 34
+        },
+        {
+          "X": 1366,
+          "Y": 796,
+          "Width": 189,
+          "Height": 31
+        },
+        {
+          "X": 1370,
+          "Y": 828,
+          "Width": 184,
+          "Height": 29
+        },
+        {
+          "X": 166,
+          "Y": 400,
+          "Width": 132,
+          "Height": 27
+        },
+        {
+          "X": 173,
+          "Y": 572,
+          "Width": 113,
+          "Height": 26
+        }
+      ]
+    },
+    {
+      "Id": "1580*1080 3:2",
+      "Width": 1580,
+      "Height": 1080,
+      "Aspect": "3:2",
+      "Regions": [
+        {
+          "X": 610,
+          "Y": 294,
+          "Width": 143,
+          "Height": 32
+        },
+        {
+          "X": 1306,
+          "Y": 937,
+          "Width": 224,
+          "Height": 54
+        },
+        {
+          "X": 1306,
+          "Y": 974,
+          "Width": 224,
+          "Height": 54
+        },
+        {
+          "X": 164,
+          "Y": 488,
+          "Width": 131,
+          "Height": 30
+        },
+        {
+          "X": 169,
+          "Y": 659,
+          "Width": 120,
+          "Height": 32
+        }
+      ]
+    },
+    {
+      "Id": "1920*1080 16:9",
+      "Width": 1920,
+      "Height": 1080,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 749,
+          "Y": 246,
+          "Width": 175,
+          "Height": 39
+        },
+        {
+          "X": 1644,
+          "Y": 956,
+          "Width": 218,
+          "Height": 37
+        },
+        {
+          "X": 1644,
+          "Y": 994,
+          "Width": 221,
+          "Height": 35
+        },
+        {
+          "X": 181,
+          "Y": 456,
+          "Width": 187,
+          "Height": 38
+        },
+        {
+          "X": 197,
+          "Y": 614,
+          "Width": 225,
+          "Height": 47
+        }
+      ]
+    },
+    {
+      "Id": "1920*1080 16:10",
+      "Width": 1920,
+      "Height": 1080,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 749,
+          "Y": 275,
+          "Width": 171,
+          "Height": 35
+        },
+        {
+          "X": 1613,
+          "Y": 956,
+          "Width": 246,
+          "Height": 35
+        },
+        {
+          "X": 1613,
+          "Y": 994,
+          "Width": 246,
+          "Height": 35
+        },
+        {
+          "X": 180,
+          "Y": 457,
+          "Width": 189,
+          "Height": 41
+        },
+        {
+          "X": 201,
+          "Y": 605,
+          "Width": 152,
+          "Height": 34
+        }
+      ]
+    },
+    {
+      "Id": "1920*1080 4:3",
+      "Width": 1920,
+      "Height": 1080,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 747,
+          "Y": 318,
+          "Width": 183,
+          "Height": 32
+        },
+        {
+          "X": 1552,
+          "Y": 956,
+          "Width": 295,
+          "Height": 35
+        },
+        {
+          "X": 1552,
+          "Y": 994,
+          "Width": 290,
+          "Height": 36
+        },
+        {
+          "X": 177,
+          "Y": 476,
+          "Width": 190,
+          "Height": 30
+        },
+        {
+          "X": 202,
+          "Y": 595,
+          "Width": 147,
+          "Height": 27
+        }
+      ]
+    },
+    {
+      "Id": "1920*1080 3:2",
+      "Width": 1920,
+      "Height": 1080,
+      "Aspect": "3:2",
+      "Regions": [
+        {
+          "X": 742,
+          "Y": 285,
+          "Width": 194,
+          "Height": 42
+        },
+        {
+          "X": 1593,
+          "Y": 955,
+          "Width": 263,
+          "Height": 37
+        },
+        {
+          "X": 1593,
+          "Y": 993,
+          "Width": 263,
+          "Height": 37
+        },
+        {
+          "X": 183,
+          "Y": 484,
+          "Width": 187,
+          "Height": 39
+        },
+        {
+          "X": 199,
+          "Y": 656,
+          "Width": 156,
+          "Height": 40
+        }
+      ]
+    },
+    {
+      "Id": "1920*1080 5:4",
+      "Width": 1920,
+      "Height": 1080,
+      "Aspect": "5:4",
+      "Regions": [
+        {
+          "X": 745,
+          "Y": 328,
+          "Width": 197,
+          "Height": 35
+        },
+        {
+          "X": 1527,
+          "Y": 955,
+          "Width": 316,
+          "Height": 37
+        },
+        {
+          "X": 1527,
+          "Y": 994,
+          "Width": 317,
+          "Height": 36
+        },
+        {
+          "X": 184,
+          "Y": 494,
+          "Width": 179,
+          "Height": 30
+        },
+        {
+          "X": 187,
+          "Y": 637,
+          "Width": 177,
+          "Height": 31
+        }
+      ]
+    },
+    {
+      "Id": "1920*1080 5:3",
+      "Width": 1920,
+      "Height": 1080,
+      "Aspect": "5:3",
+      "Regions": [
+        {
+          "X": 745,
+          "Y": 258,
+          "Width": 193,
+          "Height": 48
+        },
+        {
+          "X": 1625,
+          "Y": 955,
+          "Width": 235,
+          "Height": 37
+        },
+        {
+          "X": 1626,
+          "Y": 993,
+          "Width": 236,
+          "Height": 36
+        },
+        {
+          "X": 182,
+          "Y": 477,
+          "Width": 200,
+          "Height": 42
+        },
+        {
+          "X": 196,
+          "Y": 674,
+          "Width": 161,
+          "Height": 35
+        }
+      ]
+    },
+    {
+      "Id": "1920*1200 16:9",
+      "Width": 1920,
+      "Height": 1200,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 736,
+          "Y": 304,
+          "Width": 202,
+          "Height": 46
+        },
+        {
+          "X": 1614,
+          "Y": 1060,
+          "Width": 246,
+          "Height": 42
+        },
+        {
+          "X": 1612,
+          "Y": 1103,
+          "Width": 248,
+          "Height": 42
+        },
+        {
+          "X": 202,
+          "Y": 541,
+          "Width": 162,
+          "Height": 33
+        },
+        {
+          "X": 202,
+          "Y": 738,
+          "Width": 145,
+          "Height": 41
+        }
+      ]
+    },
+    {
+      "Id": "1920*1200 4:3",
+      "Width": 1920,
+      "Height": 1200,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 748,
+          "Y": 355,
+          "Width": 159,
+          "Height": 36
+        },
+        {
+          "X": 1550,
+          "Y": 1062,
+          "Width": 299,
+          "Height": 42
+        },
+        {
+          "X": 1552,
+          "Y": 1106,
+          "Width": 299,
+          "Height": 42
+        },
+        {
+          "X": 213,
+          "Y": 543,
+          "Width": 124,
+          "Height": 39
+        },
+        {
+          "X": 207,
+          "Y": 716,
+          "Width": 139,
+          "Height": 32
+        }
+      ]
+    },
+    {
+      "Id": "2560*1080 16:9",
+      "Width": 2560,
+      "Height": 1080,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 1000,
+          "Y": 248,
+          "Width": 229,
+          "Height": 54
+        },
+        {
+          "X": 2192,
+          "Y": 957,
+          "Width": 293,
+          "Height": 34
+        },
+        {
+          "X": 2192,
+          "Y": 995,
+          "Width": 297,
+          "Height": 34
+        },
+        {
+          "X": 275,
+          "Y": 483,
+          "Width": 197,
+          "Height": 32
+        },
+        {
+          "X": 271,
+          "Y": 688,
+          "Width": 197,
+          "Height": 29
+        }
+      ]
+    },
+    {
+      "Id": "2560*1080 16:10",
+      "Width": 2560,
+      "Height": 1080,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 1001,
+          "Y": 276,
+          "Width": 217,
+          "Height": 36
+        },
+        {
+          "X": 2149,
+          "Y": 957,
+          "Width": 330,
+          "Height": 34
+        },
+        {
+          "X": 2149,
+          "Y": 998,
+          "Width": 333,
+          "Height": 35
+        },
+        {
+          "X": 279,
+          "Y": 471,
+          "Width": 178,
+          "Height": 27
+        },
+        {
+          "X": 290,
+          "Y": 617,
+          "Width": 162,
+          "Height": 20
+        }
+      ]
+    },
+    {
+      "Id": "2560*1080 4:3",
+      "Width": 2560,
+      "Height": 1080,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 996,
+          "Y": 315,
+          "Width": 202,
+          "Height": 36
+        },
+        {
+          "X": 2064,
+          "Y": 938,
+          "Width": 398,
+          "Height": 54
+        },
+        {
+          "X": 2064,
+          "Y": 977,
+          "Width": 397,
+          "Height": 53
+        },
+        {
+          "X": 284,
+          "Y": 481,
+          "Width": 182,
+          "Height": 22
+        },
+        {
+          "X": 287,
+          "Y": 601,
+          "Width": 165,
+          "Height": 19
+        }
+      ]
+    },
+    {
+      "Id": "2560*1080 21:9",
+      "Width": 2560,
+      "Height": 1080,
+      "Aspect": "21:9",
+      "Regions": [
+        {
+          "X": 1066,
+          "Y": 247,
+          "Width": 149,
+          "Height": 40
+        },
+        {
+          "X": 1963,
+          "Y": 956,
+          "Width": 221,
+          "Height": 37
+        },
+        {
+          "X": 1962,
+          "Y": 996,
+          "Width": 224,
+          "Height": 34
+        },
+        {
+          "X": 515,
+          "Y": 473,
+          "Width": 161,
+          "Height": 41
+        },
+        {
+          "X": 505,
+          "Y": 682,
+          "Width": 171,
+          "Height": 37
+        }
+      ]
+    },
+    {
+      "Id": "2560*1440 16:9",
+      "Width": 2560,
+      "Height": 1440,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 998,
+          "Y": 325,
+          "Width": 250,
+          "Height": 52
+        },
+        {
+          "X": 2194,
+          "Y": 1273,
+          "Width": 290,
+          "Height": 50
+        },
+        {
+          "X": 2194,
+          "Y": 1327,
+          "Width": 289,
+          "Height": 50
+        },
+        {
+          "X": 240,
+          "Y": 606,
+          "Width": 258,
+          "Height": 53
+        },
+        {
+          "X": 259,
+          "Y": 817,
+          "Width": 202,
+          "Height": 49
+        }
+      ]
+    },
+    {
+      "Id": "2560*1440 16:10",
+      "Width": 2560,
+      "Height": 1440,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 996,
+          "Y": 366,
+          "Width": 252,
+          "Height": 47
+        },
+        {
+          "X": 2152,
+          "Y": 1279,
+          "Width": 329,
+          "Height": 41
+        },
+        {
+          "X": 2152,
+          "Y": 1330,
+          "Width": 329,
+          "Height": 50
+        },
+        {
+          "X": 241,
+          "Y": 616,
+          "Width": 252,
+          "Height": 51
+        },
+        {
+          "X": 262,
+          "Y": 807,
+          "Width": 216,
+          "Height": 48
+        }
+      ]
+    },
+    {
+      "Id": "2560*1440 3:2",
+      "Width": 2560,
+      "Height": 1440,
+      "Aspect": "3:2",
+      "Regions": [
+        {
+          "X": 992,
+          "Y": 389,
+          "Width": 230,
+          "Height": 48
+        },
+        {
+          "X": 2121,
+          "Y": 1274,
+          "Width": 355,
+          "Height": 49
+        },
+        {
+          "X": 2123,
+          "Y": 1325,
+          "Width": 351,
+          "Height": 49
+        },
+        {
+          "X": 282,
+          "Y": 647,
+          "Width": 174,
+          "Height": 48
+        },
+        {
+          "X": 257,
+          "Y": 879,
+          "Width": 217,
+          "Height": 43
+        }
+      ]
+    },
+    {
+      "Id": "2560*1440 4:3",
+      "Width": 2560,
+      "Height": 1440,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 999,
+          "Y": 423,
+          "Width": 244,
+          "Height": 43
+        },
+        {
+          "X": 2072,
+          "Y": 1276,
+          "Width": 391,
+          "Height": 44
+        },
+        {
+          "X": 2072,
+          "Y": 1329,
+          "Width": 391,
+          "Height": 42
+        },
+        {
+          "X": 240,
+          "Y": 629,
+          "Width": 244,
+          "Height": 48
+        },
+        {
+          "X": 268,
+          "Y": 791,
+          "Width": 216,
+          "Height": 52
+        }
+      ]
+    },
+    {
+      "Id": "2560*1440 5:4",
+      "Width": 2560,
+      "Height": 1440,
+      "Aspect": "5:4",
+      "Regions": [
+        {
+          "X": 995,
+          "Y": 440,
+          "Width": 206,
+          "Height": 46
+        },
+        {
+          "X": 2035,
+          "Y": 1275,
+          "Width": 419,
+          "Height": 47
+        },
+        {
+          "X": 2035,
+          "Y": 1325,
+          "Width": 422,
+          "Height": 51
+        },
+        {
+          "X": 282,
+          "Y": 659,
+          "Width": 169,
+          "Height": 39
+        },
+        {
+          "X": 275,
+          "Y": 856,
+          "Width": 180,
+          "Height": 52
+        }
+      ]
+    },
+    {
+      "Id": "2560*1600 16:9",
+      "Width": 2560,
+      "Height": 1600,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 990,
+          "Y": 358,
+          "Width": 255,
+          "Height": 68
+        },
+        {
+          "X": 2194,
+          "Y": 1418,
+          "Width": 293,
+          "Height": 50
+        },
+        {
+          "X": 2194,
+          "Y": 1474,
+          "Width": 293,
+          "Height": 48
+        },
+        {
+          "X": 245,
+          "Y": 680,
+          "Width": 254,
+          "Height": 47
+        },
+        {
+          "X": 268,
+          "Y": 916,
+          "Width": 212,
+          "Height": 42
+        }
+      ]
+    },
+    {
+      "Id": "2560*1600 16:10",
+      "Width": 2560,
+      "Height": 1600,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 986,
+          "Y": 399,
+          "Width": 264,
+          "Height": 65
+        },
+        {
+          "X": 2152,
+          "Y": 1421,
+          "Width": 326,
+          "Height": 47
+        },
+        {
+          "X": 2152,
+          "Y": 1476,
+          "Width": 326,
+          "Height": 42
+        },
+        {
+          "X": 238,
+          "Y": 681,
+          "Width": 262,
+          "Height": 58
+        },
+        {
+          "X": 261,
+          "Y": 894,
+          "Width": 204,
+          "Height": 47
+        }
+      ]
+    },
+    {
+      "Id": "2560*1600 4:3",
+      "Width": 2560,
+      "Height": 1600,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 994,
+          "Y": 466,
+          "Width": 246,
+          "Height": 54
+        },
+        {
+          "X": 2072,
+          "Y": 1418,
+          "Width": 390,
+          "Height": 48
+        },
+        {
+          "X": 2072,
+          "Y": 1474,
+          "Width": 390,
+          "Height": 47
+        },
+        {
+          "X": 246,
+          "Y": 697,
+          "Width": 239,
+          "Height": 55
+        },
+        {
+          "X": 263,
+          "Y": 879,
+          "Width": 238,
+          "Height": 62
+        }
+      ]
+    },
+    {
+      "Id": "2880*1800 16:10",
+      "Width": 2880,
+      "Height": 1800,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 1107,
+          "Y": 460,
+          "Width": 265,
+          "Height": 60
+        },
+        {
+          "X": 2412,
+          "Y": 1560,
+          "Width": 375,
+          "Height": 92
+        },
+        {
+          "X": 2412,
+          "Y": 1624,
+          "Width": 375,
+          "Height": 92
+        },
+        {
+          "X": 282,
+          "Y": 809,
+          "Width": 266,
+          "Height": 50
+        },
+        {
+          "X": 299,
+          "Y": 1112,
+          "Width": 238,
+          "Height": 56
+        }
+      ]
+    },
+    {
+      "Id": "3440*1440 16:9",
+      "Width": 3440,
+      "Height": 1440,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 1337,
+          "Y": 328,
+          "Width": 273,
+          "Height": 55
+        },
+        {
+          "X": 2946,
+          "Y": 1273,
+          "Width": 397,
+          "Height": 49
+        },
+        {
+          "X": 2946,
+          "Y": 1327,
+          "Width": 397,
+          "Height": 45
+        },
+        {
+          "X": 369,
+          "Y": 644,
+          "Width": 265,
+          "Height": 43
+        },
+        {
+          "X": 364,
+          "Y": 917,
+          "Width": 265,
+          "Height": 39
+        }
+      ]
+    },
+    {
+      "Id": "3440*1440 16:10",
+      "Width": 3440,
+      "Height": 1440,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 1340,
+          "Y": 366,
+          "Width": 273,
+          "Height": 49
+        },
+        {
+          "X": 2892,
+          "Y": 1275,
+          "Width": 440,
+          "Height": 49
+        },
+        {
+          "X": 2892,
+          "Y": 1327,
+          "Width": 440,
+          "Height": 47
+        },
+        {
+          "X": 337,
+          "Y": 617,
+          "Width": 319,
+          "Height": 49
+        },
+        {
+          "X": 368,
+          "Y": 809,
+          "Width": 253,
+          "Height": 42
+        }
+      ]
+    },
+    {
+      "Id": "3440*1440 4:3",
+      "Width": 3440,
+      "Height": 1440,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 1338,
+          "Y": 423,
+          "Width": 268,
+          "Height": 42
+        },
+        {
+          "X": 2781,
+          "Y": 1273,
+          "Width": 530,
+          "Height": 49
+        },
+        {
+          "X": 2781,
+          "Y": 1325,
+          "Width": 530,
+          "Height": 48
+        },
+        {
+          "X": 370,
+          "Y": 795,
+          "Width": 251,
+          "Height": 34
+        },
+        {
+          "X": 334,
+          "Y": 626,
+          "Width": 710,
+          "Height": 90
+        }
+      ]
+    },
+    {
+      "Id": "3440*1440 19:10",
+      "Width": 3440,
+      "Height": 1440,
+      "Aspect": "19:10",
+      "Regions": [
+        {
+          "X": 1360,
+          "Y": 319,
+          "Width": 340,
+          "Height": 65
+        },
+        {
+          "X": 2866,
+          "Y": 1271,
+          "Width": 372,
+          "Height": 48
+        },
+        {
+          "X": 2870,
+          "Y": 1325,
+          "Width": 368,
+          "Height": 46
+        },
+        {
+          "X": 422,
+          "Y": 632,
+          "Width": 296,
+          "Height": 57
+        },
+        {
+          "X": 445,
+          "Y": 910,
+          "Width": 250,
+          "Height": 50
+        }
+      ]
+    },
+    {
+      "Id": "3440*1440 21:9",
+      "Width": 3440,
+      "Height": 1440,
+      "Aspect": "21:9",
+      "Regions": [
+        {
+          "X": 1433,
+          "Y": 326,
+          "Width": 213,
+          "Height": 51
+        },
+        {
+          "X": 2639,
+          "Y": 1273,
+          "Width": 295,
+          "Height": 49
+        },
+        {
+          "X": 2639,
+          "Y": 1325,
+          "Width": 295,
+          "Height": 46
+        },
+        {
+          "X": 679,
+          "Y": 610,
+          "Width": 251,
+          "Height": 50
+        },
+        {
+          "X": 704,
+          "Y": 822,
+          "Width": 191,
+          "Height": 43
+        }
+      ]
+    },
+    {
+      "Id": "3840*2160 16:9",
+      "Width": 3840,
+      "Height": 2160,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 1492,
+          "Y": 490,
+          "Width": 362,
+          "Height": 82
+        },
+        {
+          "X": 3289,
+          "Y": 1914,
+          "Width": 445,
+          "Height": 66
+        },
+        {
+          "X": 3289,
+          "Y": 1989,
+          "Width": 445,
+          "Height": 67
+        },
+        {
+          "X": 343,
+          "Y": 614,
+          "Width": 316,
+          "Height": 46
+        },
+        {
+          "X": 364,
+          "Y": 822,
+          "Width": 265,
+          "Height": 43
+        }
+      ]
+    },
+    {
+      "Id": "3840*2160 16:10",
+      "Width": 3840,
+      "Height": 2160,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 1490,
+          "Y": 542,
+          "Width": 356,
+          "Height": 80
+        },
+        {
+          "X": 3228,
+          "Y": 1911,
+          "Width": 493,
+          "Height": 72
+        },
+        {
+          "X": 3228,
+          "Y": 1991,
+          "Width": 493,
+          "Height": 65
+        },
+        {
+          "X": 369,
+          "Y": 975,
+          "Width": 361,
+          "Height": 51
+        },
+        {
+          "X": 406,
+          "Y": 1344,
+          "Width": 296,
+          "Height": 44
+        }
+      ]
+    },
+    {
+      "Id": "3840*2160 4:3",
+      "Width": 3840,
+      "Height": 2160,
+      "Aspect": "4:3",
+      "Regions": [
+        {
+          "X": 1488,
+          "Y": 630,
+          "Width": 378,
+          "Height": 72
+        },
+        {
+          "X": 3105,
+          "Y": 1911,
+          "Width": 592,
+          "Height": 72
+        },
+        {
+          "X": 3105,
+          "Y": 1990,
+          "Width": 592,
+          "Height": 65
+        },
+        {
+          "X": 377,
+          "Y": 993,
+          "Width": 357,
+          "Height": 47
+        },
+        {
+          "X": 411,
+          "Y": 1295,
+          "Width": 284,
+          "Height": 50
+        }
+      ]
+    },
+    {
+      "Id": "3840*1080 16:9",
+      "Width": 3840,
+      "Height": 1080,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 1704,
+          "Y": 249,
+          "Width": 168,
+          "Height": 39
+        },
+        {
+          "X": 2598,
+          "Y": 936,
+          "Width": 227,
+          "Height": 57
+        },
+        {
+          "X": 2598,
+          "Y": 975,
+          "Width": 228,
+          "Height": 57
+        },
+        {
+          "X": 1166,
+          "Y": 474,
+          "Width": 141,
+          "Height": 44
+        },
+        {
+          "X": 1166,
+          "Y": 680,
+          "Width": 150,
+          "Height": 42
+        }
+      ]
+    },
+    {
+      "Id": "5120*1440 16:9",
+      "Width": 5120,
+      "Height": 1440,
+      "Aspect": "16:9",
+      "Regions": [
+        {
+          "X": 1992,
+          "Y": 326,
+          "Width": 396,
+          "Height": 56
+        },
+        {
+          "X": 4380,
+          "Y": 1274,
+          "Width": 594,
+          "Height": 48
+        },
+        {
+          "X": 4384,
+          "Y": 1328,
+          "Width": 588,
+          "Height": 48
+        },
+        {
+          "X": 584,
+          "Y": 638,
+          "Width": 292,
+          "Height": 48
+        },
+        {
+          "X": 594,
+          "Y": 906,
+          "Width": 292,
+          "Height": 52
+        }
+      ]
+    },
+    {
+      "Id": "5120*2160 16:10",
+      "Width": 5120,
+      "Height": 2160,
+      "Aspect": "16:10",
+      "Regions": [
+        {
+          "X": 1976,
+          "Y": 542,
+          "Width": 426,
+          "Height": 86
+        },
+        {
+          "X": 4288,
+          "Y": 1872,
+          "Width": 672,
+          "Height": 108
+        },
+        {
+          "X": 4288,
+          "Y": 1950,
+          "Width": 672,
+          "Height": 108
+        },
+        {
+          "X": 534,
+          "Y": 968,
+          "Width": 408,
+          "Height": 74
+        },
+        {
+          "X": 548,
+          "Y": 1336,
+          "Width": 368,
+          "Height": 72
+        }
+      ]
+    },
+    {
+      "Id": "7680*2160 28:9",
+      "Width": 7680,
+      "Height": 2160,
+      "Aspect": "28:9",
+      "Regions": [
+        {
+          "X": 3306,
+          "Y": 480,
+          "Width": 378,
+          "Height": 90
+        },
+        {
+          "X": 5541,
+          "Y": 1869,
+          "Width": 882,
+          "Height": 114
+        },
+        {
+          "X": 5538,
+          "Y": 1944,
+          "Width": 879,
+          "Height": 143
+        },
+        {
+          "X": 2010,
+          "Y": 933,
+          "Width": 249,
+          "Height": 54
+        },
+        {
+          "X": 1968,
+          "Y": 1245,
+          "Width": 303,
+          "Height": 54
+        }
+      ]
+    }
+  ]
+}

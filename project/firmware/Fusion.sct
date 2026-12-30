@@ -1,0 +1,14 @@
+; 512 KiB firmware, 3264 KiB read-only trajectory archive, last 64 KiB for settings.
+LR_IROM1 0x08000000 0x00080000 {
+  ER_IROM1 0x08000000 0x00080000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+  RW_IRAM1 0x24000000 0x000D0000 { .ANY (+RW +ZI) }
+  RW_ENET 0x30000000 UNINIT 0x4000 { * (.bss.ARM.__at_0x30000000) }
+}
+LR_PATTERNS 0x08080000 0x00330000 {
+  ER_PATTERNS 0x08080000 0x00330000 { * (.rodata.patterns) }
+}

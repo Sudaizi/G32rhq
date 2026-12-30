@@ -1,0 +1,14 @@
+# Only the two published projects are tracked in this repository.
+/备份文件/
+/codex_temp/
+/codex_tmp/
+/DSH_temp/
+/Enclosure/
+/STL/
+/V8.0/
+
+# Local editor and OS files
+*.user
+*.suo
+.DS_Store
+Thumbs.db

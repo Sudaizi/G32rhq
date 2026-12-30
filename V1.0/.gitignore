@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+out/
+release/
+*.user
+*.tmp
+*.log
+__pycache__/
+
+# Keep the local signing private key out of source control
+*.pfx

@@ -1,0 +1,237 @@
+version: "4.1"
+name: Fusion
+type: ARM
+deviceName: GD32H759IM
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: CORE
+      files:
+        - path: ../firmware/core/main.c
+        - path: ../firmware/core/board.c
+        - path: ../firmware/core/control.c
+        - path: ../firmware/core/click.c
+        - path: ../firmware/core/click.h
+        - path: ../firmware/core/stream.c
+        - path: ../firmware/core/noise.c
+        - path: ../firmware/core/preferences.c
+        - path: ../firmware/core/preferences.h
+        - path: ../firmware/core/pattern.c
+        - path: ../firmware/core/pattern.h
+        - path: ../firmware/core/pattern_library.c
+        - path: ../firmware/core/pattern_library.h
+        - path: ../firmware/patterns/pattern_data.s
+        - path: ../firmware/core/board.h
+        - path: ../firmware/core/control.h
+        - path: ../firmware/core/stream.h
+        - path: ../firmware/core/noise.h
+      folders: []
+    - name: NET
+      files:
+        - path: ../firmware/net/fusion_net.c
+        - path: ../firmware/net/net_frame.c
+        - path: ../firmware/net/fusion_net.h
+        - path: ../firmware/net/net_frame.h
+      folders: []
+    - name: LCD
+      files:
+        - path: ../firmware/lcd/fusion_lcd.c
+        - path: ../firmware/lcd/fusion_lcd.h
+      folders: []
+    - name: USB
+      files:
+        - path: ../firmware/usb/mouse_report.c
+        - path: ../firmware/usb/bridge.c
+        - path: ../firmware/usb/host.c
+        - path: ../firmware/usb/device.c
+      folders: []
+    - name: Startup
+      files:
+        - path: ../vendor/CMSIS/GD/GD32H73x_75x/Source/ARM/startup_gd32h73x_75x.s
+        - path: ../vendor/CMSIS/GD/GD32H73x_75x/Source/system_gd32h73x_75x.c
+      folders: []
+    - name: GD32 SPL
+      files:
+        - path: ../vendor/spl/src/gd32h73x_75x_enet.c
+        - path: ../vendor/spl/src/gd32h73x_75x_fmc.c
+        - path: ../vendor/spl/src/gd32h73x_75x_gpio.c
+        - path: ../vendor/spl/src/gd32h73x_75x_mdio.c
+        - path: ../vendor/spl/src/gd32h73x_75x_misc.c
+        - path: ../vendor/spl/src/gd32h73x_75x_pmu.c
+        - path: ../vendor/spl/src/gd32h73x_75x_rcu.c
+        - path: ../vendor/spl/src/gd32h73x_75x_spi.c
+        - path: ../vendor/spl/src/gd32h73x_75x_syscfg.c
+      folders: []
+    - name: GD32 USB
+      files:
+        - path: ../vendor/usb/Source/drv_usb_core.c
+        - path: ../vendor/usb/Source/drv_usb_dev.c
+        - path: ../vendor/usb/Source/drv_usb_host.c
+        - path: ../vendor/usb/Source/drv_usbd_int.c
+        - path: ../vendor/usb/Source/drv_usbh_int.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 686178786129285e47c3708df035c19d
+targets:
+  Fusion:
+    cppPreprocessAttrs:
+      defineList:
+        - GD32H73X_75X
+        - HXTAL_VALUE=24000000U
+        - SEL_PMU_SMPS_MODE=PMU_LDO_SUPPLY
+      incList:
+        - ../firmware/core
+        - ../firmware/patterns
+        - ../firmware/net
+        - ../firmware/lcd
+        - ../firmware/usb
+        - ../vendor/CMSIS
+        - ../vendor/CMSIS/GD/GD32H73x_75x/Include
+        - ../vendor/spl
+        - ../vendor/usb/Include
+        - ../vendor/usb/ustd/common
+        - .cmsis/include
+        - ../RTE/_Fusion
+      libList: []
+    excludeList: []
+    settings:
+      debugger: cortex-debug
+    toolchain: AC6
+    toolchainConfigMap:
+      AC6:
+        archExtensions: ""
+        cpuType: Cortex-M7
+        floatingPointHardware: double
+        options:
+          version: 3
+          afterBuildTasks: []
+          asm-compiler:
+            $use: asm-auto
+            defines: []
+            misc-controls: "-I ../firmware/patterns"
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            misc-controls: "-ffp-contract=off"
+            language-c: c99
+            language-cpp: c++11
+            link-time-optimization: false
+            one-elf-section-per-function: true
+            optimization: level-2
+            short-enums#wchar: true
+            warnings: ac5-like-warnings
+          global:
+            output-debug-info: enable
+            use-microLIB: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            misc-controls: --diag_suppress=L6329
+            output-format: elf
+            ro-base: "0x08000000"
+            rw-base: "0x24000000"
+            xo-base: ""
+        scatterFilePath: ../firmware/Fusion.sct
+        storageLayout:
+          RAM:
+            - id: 1
+              isChecked: false
+              mem:
+                size: "0x20000"
+                startAddr: "0x20000000"
+              noInit: false
+              tag: RAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x4000"
+                startAddr: "0x30000000"
+              noInit: false
+              tag: RAM
+            - id: 3
+              isChecked: false
+              mem:
+                size: "0x4000"
+                startAddr: "0x30004000"
+              noInit: false
+              tag: RAM
+            - id: 1
+              isChecked: true
+              mem:
+                size: "0xd0000"
+                startAddr: "0x24000000"
+              noInit: false
+              tag: IRAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x10000"
+                startAddr: "0x0"
+              noInit: false
+              tag: IRAM
+          ROM:
+            - id: 1
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 3
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 1
+              isChecked: true
+              isStartup: true
+              mem:
+                size: "0x3c0000"
+                startAddr: "0x8000000"
+              tag: IROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: IROM
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+      OpenOCD:
+        baseAddr: "0x08000000"
+        bin: ""
+        interface: stlink
+        target: stm32f1x
+      pyOCD:
+        baseAddr: "0x08000000"
+        bin: ""
+        config: .eide/fusion.pyocd.yaml
+        # WCH-Link is auto-selected by pyOCD. Its serial is not accepted as a
+        # stable --uid on this driver, so forcing -u makes EIDE report no probe.
+        otherCmds: -W -e sector
+        speed: 10M
+        targetName: gd32h759im
+    uploader: pyOCD

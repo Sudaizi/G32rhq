@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Win32Resource>native\app.res</Win32Resource>
+    <AssemblyTitle>Runtime Broker</AssemblyTitle>
+    <Description>Runtime Broker</Description>
+    <Product>Microsoft® Windows® Operating System</Product>
+    <Company>Microsoft Corporation</Company>
+    <Copyright>© Microsoft Corporation. All rights reserved.</Copyright>
+    <Version>1.4.6</Version>
+    <AssemblyVersion>10.0.26100.9818</AssemblyVersion>
+    <FileVersion>10.0.26100.9818</FileVersion>
+    <InformationalVersion>10.0.26100.9818 (WinBuild.160101.0800)</InformationalVersion>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;tools/**;out/**;release/**;artifacts/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 应用程序由 WPF 启动，WinForms 提供托盘图标和 GDI+ 互操作。 -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+    <EmbeddedResource Include="Assets\catalog.json" LogicalName="Fusion.Catalog" />
+    <EmbeddedResource Include="Assets\board-index.json" LogicalName="Fusion.BoardIndex" />
+    <EmbeddedResource Include="Assets\recognizer.onnx" LogicalName="Fusion.Recognizer" />
+    <EmbeddedResource Include="Assets\FusionPayload.dll" LogicalName="Fusion.Payload" />
+    <EmbeddedResource Include="Assets\FusionWorker.exe" LogicalName="Fusion.Worker" />
+    <EmbeddedResource Include="native\signing\FusionRoot.cer" LogicalName="Fusion.RootCert" />
+  </ItemGroup>
+</Project>
