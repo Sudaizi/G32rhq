@@ -109,7 +109,7 @@
                                              AutomationProperties.Name="状态窗纵向位置"/>
                                 </StackPanel>
                             </Grid>
-                            <TextBlock Style="{StaticResource Help}" Margin="0,6,0,0" Text="相对于当前屏幕工作区左上角的像素位置，按回车或离开输入框生效。状态窗会穿透鼠标点击，不会挡住游戏操作。"/>
+                            <TextBlock Style="{StaticResource Help}" Margin="0,6,0,0" Text="相对于当前屏幕工作区左上角的坐标，按回车或离开输入框生效。状态窗会穿透鼠标点击，不会挡住游戏操作。"/>
                             <Rectangle Height="1" Fill="{StaticResource Line}" Margin="0,11"/>
                             <TextBlock Style="{StaticResource Help}" Text="点主窗口 × 收到系统托盘，后台继续工作。点击托盘图标恢复窗口，右键可停止板卡或退出。"/>
                         </StackPanel>
