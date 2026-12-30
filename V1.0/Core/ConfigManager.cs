@@ -31,6 +31,14 @@ public sealed class Loadout
     public bool SecondaryActive { get; set; }
     public Slot Get(bool secondary) => secondary ? Secondary : Primary;
     public Slot Active() => Get(SecondaryActive);
+    public bool SetActive(bool secondary)
+    {
+        if (!secondary && WeaponRules.IsShield(Primary.Weapon)) secondary=true;
+        if (SecondaryActive==secondary) return false;
+        SecondaryActive=secondary;
+        return true;
+    }
+    public bool NormalizeActive() => SetActive(SecondaryActive);
 }
 
 public sealed class DeskConfig
@@ -90,6 +98,7 @@ public sealed class DeskConfig
         var pair = For(op);
         if (primary != null) pair.Primary.Weapon = primary;
         if (secondary != null) pair.Secondary.Weapon = secondary;
+        pair.NormalizeActive();
         Current = op.Id;
     }
 

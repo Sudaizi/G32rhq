@@ -157,6 +157,7 @@ internal static partial class Program
         TestSettingsUi();
         if (detect) TestLocalGameUi();
         TestBoardUi(TestWindow,app);
+        TestNoDataWeaponUi(app);
         app.Shutdown();
         Console.WriteLine("UI & restart OK");
     }

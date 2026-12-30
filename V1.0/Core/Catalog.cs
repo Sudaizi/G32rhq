@@ -26,6 +26,12 @@ public sealed record WeaponInfo(string[] Scopes, string[] Barrels, string[] Grip
         BarrelOptions.Contains(a.Barrel) && GripOptions.Contains(a.Grip);
 }
 
+public static class WeaponRules
+{
+    public static bool IsShield(string weapon) =>
+        weapon.Contains("Shield", StringComparison.OrdinalIgnoreCase);
+}
+
 // 统一在原始模板的物理像素坐标中保存区域。只有取图时才换算成当前帧的像素。
 public readonly record struct Area(int X, int Y, int Width, int Height)
 {

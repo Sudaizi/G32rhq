@@ -162,7 +162,7 @@ public partial class BoardView : UserControl
     private void SlotChanged(object sender,SelectionChangedEventArgs e)
     {
         if (binding || data==null || Choice.SelectedIndex<0) return;
-        Current.SecondaryActive = Choice.SelectedIndex == 1;
+        Current.SetActive(Choice.SelectedIndex == 1);
         Reload();
         SlotSwitched?.Invoke();
         Edited?.Invoke();
@@ -212,14 +212,15 @@ public partial class BoardView : UserControl
         bool compatible=r?.Compatible(index)==true || candidate is {Track:null,Click:not null};
         bool enabled=state?.Enabled==true;
         bool waiting=state?.Waiting==true;
+        bool noBoardData=candidate==null && validation==null;
         bool idle=!sending && !disconnecting && !stopping && opening==null;
         var active=r?.Profile;
-        bool pending=enabled && !state!.Matches(candidate);
+        bool pending=enabled && candidate!=null && !state!.Matches(candidate);
         // 总开关反映经回读确认的功能状态，与按键瞬时状态无关。
         PowerOn=enabled && !waiting && !stopping && !disconnecting && r!.Attached;
         string running=active==null ? "仅连点已开启" : state?.Click?.Enabled==true ? "压枪和连点已开启" : "压枪已开启";
         ActivityText=opening!=null ? "正在连接" : !online || disconnecting ? (feedbackError ? "板卡连接异常" : "板卡未连接") : stopping ? "正在关闭" :
-            waiting ? "等待回包" : !r!.Attached ? "USB 未就绪" : PowerOn ? running+(pending ? " · 待同步" : "") :
+            waiting ? "等待回包" : !r!.Attached ? "USB 未就绪" : PowerOn ? running+(pending ? " · 待同步" : noBoardData ? " · 当前武器无板载数据" : "") :
             !compatible ? "版本不符" : sending ? "等待确认" : "功能已关闭";
 
         NetworkFields.IsEnabled=!HasSession;
@@ -246,7 +247,8 @@ public partial class BoardView : UserControl
         Readback.ToolTip=Readback.Text;
 
         string? blocker = validation ?? (online && !compatible ? "版本不符，请更新编号表后再下发。" :
-            online && r?.Attached==false ? "USB 设备尚未就绪，请检查 USB1 和 USB5。" : null);
+            online && r?.Attached==false ? "USB 设备尚未就绪，请检查 USB1 和 USB5。" :
+            online && enabled && noBoardData ? "当前武器没有板载数据，保留现有压枪配置。" : null);
         Tip.Text=blocker ?? (waiting ? "正在等待板卡回包，暂停下发。" : feedback ??
             (pending ? "板卡仍使用上一套配置，本地更改尚未下发。" :
             !ClickSupported ? "此固件不支持连点，只能下发压枪配置。" :
@@ -390,7 +392,7 @@ public partial class BoardView : UserControl
     private void ScheduleSync(bool switching=false)
     {
         debounce.Stop();
-        if (!followAllowed || Follow.IsChecked!=true || sending || stopping || !Connected ||
+        if (candidate==null || !followAllowed || Follow.IsChecked!=true || sending || stopping || !Connected ||
             link!.Status.Waiting || !link.Status.Enabled || link.Status.Matches(candidate)) return;
         debounce.Interval=TimeSpan.FromMilliseconds(switching ? 65 : 450);
         debounce.Start();
@@ -399,12 +401,7 @@ public partial class BoardView : UserControl
     {
         debounce.Stop();
         if (!followAllowed || Follow.IsChecked!=true || link?.Status.Enabled!=true || link.Status.Waiting) return;
-        if (candidate==null)
-        {
-            await StopAsync();
-            Message?.Invoke("配置不可用，已停止同步。请核对后手动下发。");
-        }
-        else if (!link.Status.Matches(candidate)) await SendAsync(false);
+        if (candidate!=null && !link.Status.Matches(candidate)) await SendAsync(false);
     }
     private void FollowChanged(object sender,RoutedEventArgs e)
     {

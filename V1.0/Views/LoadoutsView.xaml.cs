@@ -74,6 +74,7 @@ public partial class LoadoutsView : UserControl
         Pin.Foreground = (Brush)FindResource(pinned ? "Amber" : "Soft");
         Star.Fill = pinned ? Pin.Foreground : Brushes.Transparent;
         var loadout = data.For(op);
+        loadout.NormalizeActive();
         Primary.ShowSlot(catalog, data, op, loadout.Primary, false);
         Secondary.ShowSlot(catalog, data, op, loadout.Secondary, true);
         RefreshSlot(false);
@@ -100,7 +101,12 @@ public partial class LoadoutsView : UserControl
         Y.Text = values.Y.ToString("0.0000");
     }
 
-    private void OnEdit() { UpdateScale(); Edited?.Invoke(); }
+    private void OnEdit()
+    {
+        if (data.For(catalog.Get(data.Current)).NormalizeActive()) RefreshSlot(false);
+        UpdateScale();
+        Edited?.Invoke();
+    }
 
     internal void RefreshSlot(bool animate)
     {
@@ -118,8 +124,7 @@ public partial class LoadoutsView : UserControl
     internal void SelectWeapon(bool secondary)
     {
         var current = data.For(catalog.Get(data.Current));
-        bool changed = current.SecondaryActive != secondary;
-        current.SecondaryActive = secondary;
+        bool changed = current.SetActive(secondary);
         RefreshSlot(true);
         if (changed) Edited?.Invoke();
     }

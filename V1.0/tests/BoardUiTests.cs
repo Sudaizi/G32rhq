@@ -8,6 +8,62 @@ using FusionDesk;
 
 internal static partial class Program
 {
+    private static void TestNoDataWeaponUi(Application app)
+    {
+        var b=new LocalBoard { Scenario="echo" };
+        string folder=Path.Combine(Scratch,"no-data-weapon");
+        var store=new ConfigManager(Lib,folder);
+        store.Data.Device=b.Endpoint;
+        store.Save();
+        var w=new MainWindow(folder)
+        {
+            ShowActivated=false,ShowInTaskbar=false,
+            WindowStartupLocation=WindowStartupLocation.Manual,Left=-26000,Top=-26000,
+            Width=1150,Height=805
+        };
+        var board=w.Device;
+        int stops() => b.Log.Count(r=>r.Text.EndsWith(" STOP"));
+        int sets() => b.Log.Count(r=>r.Text.Contains(" TRACK SET "));
+        try
+        {
+            w.Show();
+            WaitFor(board.ConnectAsync());
+            WaitFor(board.SendAsync(true));
+            int before=sets();
+            Check(board.PowerOn && stops()==0,"no-data baseline board enabled");
+
+            w.Loadouts.Search.Text="ACE";
+            w.Loadouts.Roster.SelectedIndex=0;
+            WaitUntil(()=>sets()==before+1 && board.PowerOn);
+            w.Loadouts.Primary.Weapon.SelectedItem="M1014";
+            WaitFor(Task.Delay(180));
+            Check(w.Manager.Data.Current=="ACE" && w.Loadouts.ActiveSlot.SelectedIndex==0 &&
+                board.PowerOn && stops()==0 && sets()==before+1 && !board.Submit.IsEnabled,
+                "missing shotgun data keeps primary selection and board active");
+
+            w.Loadouts.ActiveSlot.SelectedIndex=1;
+            WaitUntil(()=>sets()==before+2 && board.PowerOn && w.Loadouts.ActiveSlot.SelectedIndex==1);
+            Check(stops()==0,"secondary remains selectable after missing primary data");
+
+            w.Loadouts.Search.Text="BLITZ";
+            w.Loadouts.Roster.SelectedIndex=0;
+            WaitUntil(()=>sets()==before+3 && board.PowerOn && w.Loadouts.ActiveSlot.SelectedIndex==1);
+            Check(w.Manager.Data.Loadouts["BLITZ"].SecondaryActive &&
+                board.Choice.SelectedIndex==1 && stops()==0,
+                "shield weapon forces secondary without stopping board");
+            w.Loadouts.SelectWeapon(false);
+            Check(w.Manager.Data.Loadouts["BLITZ"].SecondaryActive &&
+                w.Loadouts.ActiveSlot.SelectedIndex==1,"shield blocks primary switch");
+            Console.WriteLine("Missing board data, shotgun 1/2 switching and shield secondary rule OK");
+        }
+        finally
+        {
+            if (board.HasSession) WaitFor(board.DisconnectAsync());
+            if (w.IsLoaded) w.RequestExit();
+            WaitFor(b.DisposeAsync().AsTask());
+        }
+    }
+
     static void TestBoardUi(Func<MainWindow> create,Application app)
     {
         var b=new LocalBoard { Scenario="echo" };
@@ -67,13 +123,15 @@ internal static partial class Program
             WaitFor(board.SendAsync(true));
             w.Loadouts.Search.Text="BLITZ";
             w.Loadouts.Roster.SelectedIndex=0;
-            WaitUntil(()=>stops()==2);
+            WaitUntil(()=>sent()==5 && stops()==1 && board.PowerOn &&
+                w.Manager.Data.Loadouts["BLITZ"].SecondaryActive);
             WaitFor(Task.Delay(150));
-            Check(sent()==4 && !board.Submit.IsEnabled,"unmatched selection stops old board config");
+            Check(sent()==5 && board.Submit.IsEnabled && board.Choice.SelectedIndex==1 &&
+                w.Loadouts.ActiveSlot.SelectedIndex==1,"shield selection uses secondary without stopping board");
             board.Number.SelectedIndex=board.Number.Items.Count-1;
             Check(board.Submit.IsEnabled && board.Number.SelectedItem.ToString()!.Contains("810"),"manual example");
             WaitFor(board.SendAsync(true));
-            Check(sent()==5,"explicit send required for test configuration");
+            Check(sent()==6,"explicit send required for test configuration");
             w.VisionTab.IsChecked = true;
             w.Vision.Presets.SelectedIndex=0;
             string folder=Path.Combine(Scratch,"NVIDIA-test");
@@ -92,13 +150,13 @@ internal static partial class Program
             w.Vision.Restore.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             WaitUntil(()=>!w.Vision.IsBusy);
             Check(w.Manager.Data.Regions.Count==0 && w.Vision.Current?.Operator?.Id=="ACE","restore layout");
-            Check(sent()==5,"calibration is local");
+            Check(sent()==6,"calibration is local");
             w.ChangeOptions(w.Options with { ImageDirectory=folder, WatchImages=true, ApplyImages=true, RemoveImages=true });
             WaitFor(Task.Delay(180));
-            Check(w.Watching && w.Manager.Data.Current=="BLITZ" && sent()==5,"watcher skips existing files");
+            Check(w.Watching && w.Manager.Data.Current=="BLITZ" && sent()==6,"watcher skips existing files");
             string fresh=Path.Combine(folder,"new.png");
             File.WriteAllBytes(fresh,File.ReadAllBytes(path));
-            WaitUntil(()=>w.Manager.Data.Current=="ACE" && sent()==6 && !File.Exists(fresh));
+            WaitUntil(()=>w.Manager.Data.Current=="ACE" && sent()==7 && !File.Exists(fresh));
             Check(File.Exists(path),"manual import and old files retained");
             Check(!w.Vision.IsBusy && b.Log.Any(p=>p.Text.EndsWith(" TRACK SET 94 0 800 25 50 50 0.02 84 100 100 0 16918324")),"OCR → loadout → confirmed board parameters");
             Check(b.Log.All(p=>p.Text.EndsWith(" TRACK GET") || p.Text.EndsWith(" STOP") || p.Text.EndsWith(" CLICK GET") ||
